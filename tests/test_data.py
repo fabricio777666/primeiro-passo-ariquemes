@@ -1,7 +1,13 @@
 import json
 import unittest
+from datetime import date, timedelta
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 from urllib.parse import urlsplit
-from tools.atualizar import ROOT, TODAY, parse_ad, parse_jobs, parse_ais
+from tools.atualizar import (ROOT, TODAY, parse_ad, parse_jobs, parse_ais, parse_ak, parse_ag,
+                             job_fields, collect, last_reading)
+from tools.emprego_certo import parse_card, enrich, URL
 
 def read(name):
     return json.loads((ROOT / 'site/data' / (name+'.json')).read_text(encoding='utf8'))
@@ -17,6 +23,11 @@ class Catalogo(unittest.TestCase):
         self.assertEqual(parse_ad(html)[0]['price'], 1000)
         self.assertFalse(parse_ad(html+'<img class="reserved-overlay-resbusca">'))
         self.assertFalse(parse_ad(html.replace('Ariquemes/RO','Outra/RO')))
+        block = collect(['a','b'],parse_ad,reader=lambda url:html)
+        self.assertEqual(len(block['items']),1)
+        with patch('builtins.print'):
+            block = collect(['a','b'],parse_ad,reader=lambda url:html if url=='a' else 'falhou')
+        self.assertTrue(block['degraded'])
 
     def test_vagas_da_cidade(self):
         a=dict(id=998,company='Empresa',location='Ariquemes, RO, BR',title='Auxiliar de estoque',
@@ -27,12 +38,79 @@ class Catalogo(unittest.TestCase):
         self.assertEqual(jobs[0]['group'],'Estoque')
 
     def test_mudanca_de_formato(self):
-        for parser in (parse_ais,parse_ad,parse_jobs):
+        for parser in (parse_ais,parse_ad,parse_jobs,parse_ag,parse_ak):
             with self.assertRaises(ValueError):
                 parser('{}')
 
+    def test_filtros_regionais(self):
+        stamp = TODAY.strftime('%d/%m/%Y')
+        ag = f'''<article class="job-card">
+        <a href="https://agenciasertao.com/empregos/vaga/exemplo-ariquemes/"></a>
+        <a class="job-city-link">Ariquemes - RO</a>
+        <h3>Aprendiz de informática</h3><p class="company">Empresa</p>
+        <span>Presencial</span>Publicado em {stamp}</article>'''
+        ak = f'''<article class="job-card destaque">
+        <a href="https://contratadoaki.com.br/ro/ariquemes/exemplo/"></a>
+        <div class="job-meta"><span>Ariquemes, RO</span></div>
+        <div class="job-cardtitle">Aprendiz de Informática na empresa Empresa</div>
+        <div class="jh-company">Empresa</div><div class="jh-time">{stamp}</div>
+        <span class="job-salary">R$ 1.100,00</span></article>'''
+        self.assertEqual(parse_ak(ak)[0]['salary'],'R$ 1.100,00')
+        self.assertEqual(parse_ag(ag)[0]['key'],parse_ak(ak)[0]['key'])
+        old=(TODAY-timedelta(days=46)).strftime('%d/%m/%Y')
+        for sample,parser in [(ag,parse_ag),(ak,parse_ak)]:
+            self.assertEqual(parser(sample.replace('Ariquemes','Outra')),[])
+            self.assertEqual(parser(sample.replace(stamp,old)),[])
+            self.assertEqual(parser(sample+sample)[0]['contract'],'Aprendiz')
+            self.assertEqual(len(parser(sample+sample)),1)
+            with self.assertRaises(ValueError):
+                parser(sample.replace('https://','https://example.org/'))
+
+    def test_emprego_certo_e_prazo(self):
+        day=date(2027,1,2)
+        path='/empregocerto/vagas/00000000-0000-0000-0000-000000000001'
+        card='Ariquemes - RO\nPublicado em 31/12\nCódigo 1\nAuxiliar de estoque\nR$ 1.700,00\nTempo integral\n4 vagas'
+        with patch('tools.atualizar.TODAY',day):
+            job=parse_card(path,card,day,job_fields)
+            self.assertIsNone(parse_card(path+'?token=1',card,day,job_fields))
+            self.assertIsNone(parse_card(path,card.replace('Ariquemes','Outra'),day,job_fields))
+        self.assertEqual(job['date'],'2026-12-31')
+        self.assertEqual(job['openings'],4)
+        self.assertEqual(job['company'],'Empresa confidencial')
+        self.assertNotIn('experience',job)
+        detail='Ariquemes - RO\nDisponível até 02/01/2027\nPublicada em 31/12/2026\nExperiência anterior: mínimo de 6 meses\nPresencial'
+        self.assertIsNone(enrich(job.copy(),detail,day+timedelta(days=1)))
+        self.assertIsNone(enrich(job.copy(),detail+'\nVaga encerrada',day))
+        self.assertIsNone(enrich(job.copy(),detail.replace('Ariquemes','Outra'),day))
+        self.assertEqual(enrich(job,detail,day)['experience'],'mínimo de 6 meses')
+        self.assertEqual(job['until'],'2027-01-02')
+        self.assertEqual(job['mode'],'Presencial')
+
+    def test_reserva_preserva_datas_por_fonte(self):
+        with TemporaryDirectory() as tmp:
+            a,b = Path(tmp)/'base.json',Path(tmp)/'reserva.json'
+            old={'checked':str(TODAY-timedelta(days=2)), 'items':[]}
+            new={'checked':str(TODAY), 'items':[]}
+            a.write_text(json.dumps({'jobs':new,'sine':old}))
+            b.write_text(json.dumps({'jobs':old,'sine':new}))
+            self.assertEqual(last_reading(a,b),{'jobs':new,'sine':new})
+            b.write_text('indisponível')
+            with patch('builtins.print'):
+                self.assertEqual(last_reading(a,b),{'jobs':new,'sine':old})
+
     def test_dados_publicos(self):
         data=read('feed')
+        for key,host in [('sine','rondoniasocial.ro.gov.br'),('jobs','www.123vagas.com.br'),
+                         ('agencia','agenciasertao.com'),('contratado','contratadoaki.com.br')]:
+            for job in data[key]['items']:
+                self.assertEqual(urlsplit(job['url']).netloc,host)
+                self.assertLessEqual(job['date'],data[key]['checked'])
+                if key=='sine':
+                    self.assertTrue(URL.fullmatch(job['url']))
+                    self.assertGreater(job['openings'],0)
+                    self.assertNotIn('description',job)
+                    if 'until' in job:
+                        self.assertGreaterEqual(job['until'],job['date'])
         rows=read('curadoria')['items']+read('empresas')
         for block in data.values():
             rows.extend(block['items'])

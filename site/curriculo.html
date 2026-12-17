@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="theme-color" content="#fff1d6">
+ <meta name="robots" content="noindex">
+ <meta name="referrer" content="no-referrer">
+ <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+ <title>Criar currículo • Primeiro Passo</title>
+ <link rel="icon" href="assets/marca.svg">
+ <link rel="stylesheet" href="./curriculo.css?v=3">
+ <script defer src="assets/pdf-lib.min.js"></script>
+ <script type="module" src="./curriculo.js?v=3"></script>
+</head>
+<body>
+<header>
+ <nav>
+  <a class="brand" href="./"><img src="./assets/marca.svg" width="34" height="34" alt="">Primeiro Passo</a>
+  <a href="./#vagas" class="back">← Voltar às vagas</a>
+ </nav>
+</header>
+<main>
+ <section id="editor">
+  <h1>Crie seu currículo<span>.</span></h1>
+  <p class="description">Preencha o que fizer sentido para a sua trajetória. Os campos em branco ficam fora do PDF.</p>
+  <p class="privacy"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>Seus dados ficam nesta página. Baixe o PDF antes de sair. O site não salva rascunhos.</p>
+  <form autocomplete="off" id="fields">
+   <fieldset>
+    <legend><b>1</b> Como entrar em contato</legend>
+    <label>Nome completo <input id="fullName" required maxlength="90" placeholder="Seu nome e sobrenome"></label>
+    <div class="row">
+     <label>Telefone com DDD<input id="phone" type="tel" maxlength="25" placeholder="(00) 00000-0000"></label>
+     <label>Cidade e estado<input id="location" maxlength="65" placeholder="Ex. Ariquemes, RO"></label>
+    </div>
+    <label>E-mail<input id="email" type="email" maxlength="120" placeholder="Seu e-mail de contato"></label>
+    <small>Informe pelo menos um telefone ou e-mail. Deixe de fora documentos e endereço completo.</small>
+   </fieldset>
+   <fieldset>
+    <legend><b>2</b> Área de interesse</legend>
+    <label>Cargo ou área<input id="role" maxlength="160" placeholder="Ex. Auxiliar de estoque"></label>
+    <small id="origin" hidden></small>
+    <label>Objetivo profissional<textarea id="goal" maxlength="350" rows="3" placeholder="O que você quer fazer e como pode contribuir?"></textarea></label>
+   </fieldset>
+   <fieldset>
+    <legend><b>3</b> Formação e experiência</legend>
+    <label>Formação<textarea id="school" rows="3" maxlength="420" placeholder="Curso ou nível de ensino, instituição e ano de conclusão ou previsão"></textarea></label>
+    <label>Experiência e projetos<textarea id="experience" rows="5" maxlength="1300" placeholder="Função, local, período e atividades que você realizou"></textarea></label>
+    <small>Está buscando o primeiro emprego? Vale incluir um estágio, projeto escolar ou trabalho voluntário.</small>
+   </fieldset>
+   <fieldset>
+    <legend><b>4</b> Conhecimentos</legend>
+    <label>Cursos e oficinas<textarea id="courses" rows="3" maxlength="600" placeholder="Nome do curso, instituição e carga horária"></textarea></label>
+    <label>Habilidades e idiomas<textarea id="skills" rows="3" maxlength="440" placeholder="Inclua o que sabe fazer e o seu nível em cada idioma"></textarea></label>
+    <label>Perfil profissional ou portfólio<input id="profile" type="text" maxlength="180" placeholder="Endereço do seu perfil ou site"></label>
+   </fieldset>
+   <button type="button" id="clear">Limpar campos</button>
+  </form>
+ </section>
+ <section id="preview" aria-label="Prévia do currículo">
+  <div class="previewHead"><h2>Prévia</h2><span id="count"></span><button id="back" type="button">↑ Editar</button></div>
+  <div id="pages"></div>
+  <div class="actions">
+   <button id="jump" type="button">Ver prévia</button>
+   <button id="download" type="button" disabled><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Baixar PDF</button>
+  </div>
+  <p role="status" id="status"></p>
+ </section>
+</main>
+<noscript>Ative o JavaScript para gerar o PDF neste aparelho.</noscript>
+</body>
+</html>

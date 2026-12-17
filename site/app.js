@@ -1,12 +1,12 @@
-import {icon,facade} from './icons.js';
-import {catalogue,norm,amount,money,dateBR,fresh,compare,route,listIds,listHash} from './model.js?v=2';
-import {showMap,focusMarker} from './map.js';
+import {icon,facade} from './icons.js?v=3';
+import {catalogue,norm,amount,money,dateBR,fresh,compare,route,listIds,listHash,matchJob,matchHome,jobSources} from './model.js?v=3';
+import {showMap,focusMarker} from './map.js?v=3';
 
 const $=id=>document.getElementById(id);
 const small=matchMedia('(max-width:860px)');
 const tabs={
   moradia:{title:'Encontre seu lugar <br>em Ariquemes.',intro:'Compare aluguéis, descubra vagas e veja o que fica perto do trabalho.',heading:'Imóveis para alugar',term:'Busque por bairro ou rua'},
-  vagas:{title:'Trabalho em <br>Ariquemes.',intro:'Veja as oportunidades anunciadas e confira os requisitos na página de cada vaga.',heading:'Vagas anunciadas',term:'Busque por cargo ou empresa'},
+  vagas:{title:'Trabalho em <br>Ariquemes.',intro:'Encontre vagas por área e tipo de trabalho. Veja os requisitos e prepare seu currículo.',heading:'Anúncios de emprego',term:'Busque por cargo ou empresa'},
   empresas:{title:'Quem trabalha <br>perto de você?',intro:'Encontre empresas de informática, games e eletrônicos em Ariquemes. Consulte cada uma sobre contratações.',heading:'Empresas da cidade',term:'Busque por empresa ou rua'},
   salvos:{title:'Suas escolhas <br>em um só lugar.',intro:'Os favoritos ficam neste navegador. Filtre as opções e compartilhe a lista com seus amigos.',heading:'Seus favoritos',term:'Buscar nos favoritos'},
   lista:{title:'Uma lista <br>para você.',intro:'Veja a seleção compartilhada. Toque no coração para guardar o que gostar nos seus favoritos.',heading:'Lista compartilhada',term:'Buscar na lista'}
@@ -22,7 +22,27 @@ const section=html=>'<div class="sectionBtns">'+html+'</div>';
 const line=(name,value,cls='')=>'<div class="line '+cls+'"><span>'+name+'</span><strong>'+value+'</strong></div>';
 const spec=(ic,text)=>'<span>'+icon(ic)+esc(text)+'</span>';
 const beds=x=>x.rooms+(x.rooms===1?' quarto':' quartos');
-const get=id=>db.all.find(x=>x.id===id);
+const get=id=>db.all.find(x=>x.id===id||x.aliases?.includes(id));
+const resolveIds=ids=>new Set([...ids].map(id=>get(id)?.id||id));
+const distinct=values=>[...new Set(values.filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR')).map(x=>[x,x]);
+const portals={
+  sine:['Emprego Certo','https://rondoniasocial.ro.gov.br/empregocerto/vagas'],
+  jobs:['123Vagas','https://www.123vagas.com.br/vagas/ariquemes-ro'],
+  agencia:['Agência Sertão','https://agenciasertao.com/empregos/ariquemes-ro'],
+  contratado:['ContratadoAKI','https://contratadoaki.com.br/ro/ariquemes/']
+};
+const filterFields={
+  vagas:{fonte:'source',area:'people',tipo:'limit',experiencia:'experience',dias:'age',modalidade:'mode',salario:'pay',ordem:'order'},
+  moradia:{pessoas:'people',teto:'limit',quartos:'rooms',parte:'shareCap',tipo:'kind',minimo:'minRent',ordem:'order'}
+};
+function searchHash(){
+  const params=new URLSearchParams();
+  for(const [name,id] of Object.entries(filterFields[tab]||{})){
+    const element=$(id);
+    if(element.selectedIndex>0)params.set(name,element.value);
+  }
+  return '#'+tab+(params.size?'?'+params:'');
+}
 const readNumber=id=>Math.max(0,Math.min(1e7,Number($(id)?.value)||0));
 const caps=s=>s===s.toUpperCase()?s[0]+s.slice(1).toLocaleLowerCase('pt-BR').replace(/\b(?:ro|ti|rh|pcd|cn[h]|pj|clt)\b/g,t=>t.toUpperCase()):s;
 const mlink=x=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(
@@ -42,15 +62,18 @@ async function start(){
   };
   const [f,m,places,zones]=await Promise.all(['feed','curadoria','empresas','bairros'].map(read));
   feed=f;manual=m;db=catalogue(f,m,places,zones);
+  saved=resolveIds(saved);
   window.addEventListener('hashchange',navigate);
   updateHeart();
   navigate();
 }
 function navigate(){
   const [target,id]=location.hash.slice(1).split('?')[0].split('/');
-  const incoming=target==='lista'?listIds((new URLSearchParams(location.hash.split('?')[1]).get('ids')||'').split(',')):null;
+  const params=new URLSearchParams(location.hash.split('?')[1]);
+  const incoming=target==='lista'?resolveIds(listIds((params.get('ids')||'').split(','))):null;
   const next=incoming?'salvos':Object.hasOwn(tabs,target)?target:'moradia';
-  if(next!==tab||(incoming&&listHash(incoming))!==(sharedList&&listHash(sharedList))){
+  if(next!==tab||(incoming&&listHash(incoming))!==(sharedList&&listHash(sharedList))||
+      (!id&&filterFields[target]&&target===tab&&location.hash!==searchHash())){
     sharedList=incoming;
     tab=next;
     for(const a of document.querySelectorAll('[data-tab]')){
@@ -65,6 +88,11 @@ function navigate(){
     $('term').setAttribute('aria-label',view.term);
     document.body.dataset.page=tab;
     setupFilters();
+    const fields=filterFields[tab]||{};
+    for(const [name,control] of Object.entries(fields)){
+      const value=params.get(name),element=$(control);
+      if(value&&[...element.options].some(o=>o.value===value))element.value=value;
+    }
     filter();
     window.scrollTo(0,0);
   }
@@ -83,29 +111,71 @@ function setupFilters(){
     tab==='salvos'?[['','Todas as seções'],...Object.entries(types)]:[['','Todas as áreas'],...groupNames.map(g=>[g,g])]);
   $('people').setAttribute('aria-label',home?'Dividir entre quantas pessoas':'Categoria');
   $('fieldIcon').innerHTML=icon(home?'users':jobs?'work':'store');
-  $('limit').innerHTML=options(home?[['','Aluguel total'],...[600,800,1000,1200,1500,1800,2000,2300,3000].map(n=>[n,'Até '+money(n)])]:
-    jobs?[['','Qualquer data'],[7,'Últimos 7 dias'],[15,'Últimos 15 dias'],[30,'Últimos 30 dias']]:
+  $('limit').innerHTML=options(home?[['','Aluguel total'],...[600,700,800,900,1000,1200,1400,1500,1800,2000,2300,2500,3000,4000,5000,7000].map(n=>[n,'Até '+money(n)])]:
+    jobs?[['','Tipo de vaga'],...distinct(db.jobs.map(x=>x.contract))]:
     places?[['','Todo contato'],['whatsapp','WhatsApp'],['phone','Telefone'],['site','Site da empresa']]:sharedList?[['','Ordem da lista'],['alpha','Ordem alfabética']]:[['','Qualquer ordem'],['new','Últimos salvos']]);
-  $('limit').setAttribute('aria-label',home?'Aluguel máximo total':jobs?'Data de publicação':places?'Canal de contato':'Ordem dos favoritos');
+  $('limit').setAttribute('aria-label',home?'Aluguel máximo total':jobs?'Tipo de vaga':places?'Canal de contato':'Ordem dos favoritos');
   $('priceIcon').innerHTML=icon(home?'wallet':jobs?'clock':places?'external':'sort');
   $('order').innerHTML=options(home?[['main','Destaques'],['low','Menor custo'],['high','Maior custo'],['rooms','Mais quartos']]:
-    jobs?[['date','Mais recentes'],['alpha','Por empresa']]:[['main','Destaques'],['alpha','Ordem alfabética']]);
+    jobs?[['date','Mais recentes'],['due','Prazo mais próximo'],['salary','Maior salário inicial'],['alpha','Por empresa']]:[['main','Destaques'],['alpha','Ordem alfabética']]);
   $('order').parentElement.hidden=tab==='salvos';
   $('mapToggle').hidden=!home&&!places;
+  $('refine').hidden=!home&&!jobs;
+  $('refine').setAttribute('aria-expanded','false');
+  $('jobShortcuts').hidden=!jobs;
+  $('advanced').hidden=true;
+  $('advanced').innerHTML=home?
+    select('kind','Tipo de imóvel',[['','Todos'],...distinct(db.homes.map(x=>x.kind))])+
+    select('rooms','Quartos',[['','Por morador'],['0','Sem mínimo'],[2,'2 ou mais'],[3,'3 ou mais'],[4,'4 ou mais']])+
+    select('minRent','Aluguel a partir de',[['','Sem mínimo'],...[600,700,800,900,1000,1200,1400,1500,1800,2000,2300,2500,3000,4000,5000].map(n=>[n,money(n)])])+
+    select('shareCap','Limite por pessoa',[['','Sem limite'],...[300,400,500,600,700,800,900,1000,1200,1500,2000].map(n=>[n,money(n)])]):
+    jobs?select('age','Data do anúncio',[['','Qualquer data'],[1,'Hoje'],[7,'Últimos 7 dias'],[15,'Últimos 15 dias'],[30,'Últimos 30 dias']])+
+    select('source','Portal',[['','Todos'],...Object.values(portals).map(([name])=>[name,name])])+
+    select('experience','Experiência',[['','Qualquer'],['none','Sem exigência'],['required','Exigida'],['unknown','Não informada']])+
+    select('mode','Modalidade',[['','Todas'],...distinct(db.jobs.map(x=>x.mode)),['unknown','Não informada']])+
+    select('pay','Salário',[['','Todas as vagas'],['yes','Divulgado']]):'';
   limit=12;
 }
+function advancedValues(){
+  return Object.fromEntries([...$('advanced').querySelectorAll('select')].map(el=>[el.id,el.value]));
+}
+const picks={sine:['source','Emprego Certo'],first:['experience','none'],learn:['people','Aprendiz e estágio']};
+$('advanced').onchange=()=>filter();
+$('refine').onclick=()=>{
+  $('advanced').hidden=!$('advanced').hidden;
+  $('refine').setAttribute('aria-expanded',String(!$('advanced').hidden));
+};
+$('jobShortcuts').onclick=e=>{
+  const b=e.target.closest('[data-pick]');
+  if(!b)return;
+  const [key,value]=picks[b.dataset.pick];
+  $(key).value=$(key).value===value?'':value;
+  filter();
+};
 function filter(){
   limit=12;
   const term=norm($('term').value),field=$('people').value,max=$('limit').value,order=$('order').value;
   people=tab==='moradia'?+field:1;
-  const minRooms=people===4?3:people;
+  const extra=advancedValues();
+  const active=Object.values(extra).filter(Boolean).length;
+  const canShare=filterFields[tab]&&(active||max||$('people').selectedIndex||$('order').selectedIndex);
+  if(filterFields[tab]&&location.hash.split('?')[0]==='#'+tab&&location.hash!==searchHash()){
+    history.replaceState(null,'',searchHash());
+  }
+  $('refine').querySelector('span').textContent=active?'Filtros ('+active+')':'Filtros';
+  if(tab==='vagas')for(const b of $('jobShortcuts').querySelectorAll('[data-pick]')){
+    const [key,value]=picks[b.dataset.pick];
+    b.disabled=![...$(key).options].some(o=>o.value===value);
+    b.setAttribute('aria-pressed',String($(key).value===value));
+  }
   displayed=db.all.filter(x=>{
     if(tab==='salvos'){
       if(!(sharedList||saved).has(x.id)||(field&&field!==x.type))return false;
     }else if(x.type!==tab)return false;
-    if(term&&!norm([x.zone,x.kind,x.street,x.group,x.company,x.title,x.name,x.code,x.source].join(' ')).includes(term))return false;
-    if(tab==='moradia')return (!max||x.price<=+max)&&x.rooms>=minRooms;
-    if(tab==='vagas')return (!field||field===x.group)&&(!max||fresh(x.date,+max-1));
+    const haystack=norm([x.zone,x.kind,x.street,x.group,x.company,x.title,x.name,x.code,x.source,x.contract,x.mode,x.education,x.via?.map(a=>a.name).join(' ')].join(' '));
+    if(term&&!term.split(/\s+/).every(t=>haystack.includes(t)))return false;
+    if(tab==='moradia')return matchHome(x,{max,people,min:extra.minRent,share:extra.shareCap,...extra});
+    if(tab==='vagas')return matchJob(x,{group:field,contract:max,...extra});
     if(tab==='empresas')return (!field||x.group===field)&&(!max||x[max]);
     return true;
   });
@@ -117,6 +187,11 @@ function filter(){
     displayed.sort((x,y)=>max==='alpha'?alpha(x).localeCompare(alpha(y)):ids.indexOf(x.id)-ids.indexOf(y.id));
   }else if(tab==='salvos'&&max==='new'){const ids=[...saved];displayed.sort((x,y)=>ids.indexOf(y.id)-ids.indexOf(x.id))}
   else if(order==='alpha')displayed.sort((x,y)=>alpha(x).localeCompare(alpha(y)));
+  else if(order==='due')displayed.sort((x,y)=>(x.until||'9999').localeCompare(y.until||'9999'));
+  else if(order==='salary'){
+    const base=x=>Number((x.salary?.match(/[\d.]+,?\d*/)?.[0]||'0').replaceAll('.','').replace(',','.'));
+    displayed.sort((x,y)=>base(y)-base(x));
+  }
   else if(tab==='moradia')displayed.sort((x,y)=>{
     if(order==='high')return amount(y)-amount(x);
     if(order==='rooms')return y.rooms-x.rooms||amount(x)-amount(y);
@@ -124,18 +199,28 @@ function filter(){
   });
   $('count').textContent=displayed.length;
   const issues=[];
-  if(tab==='vagas'&&(feed.jobs.degraded||!fresh(feed.jobs.checked,4)))issues.push('A fonte de vagas não foi atualizada na última consulta.');
+  if(tab==='vagas'){
+    const pending=jobSources.filter(key=>feed[key]?.degraded||!fresh(feed[key]?.checked,4));
+    if(pending.length)issues.push('Consulta incompleta em '+pending.map(key=>portals[key][0]).join(', ')+'. Confira a data de cada anúncio.');
+  }
+  if(tab==='moradia'&&max&&+extra.minRent>+max)issues.push('O aluguel mínimo está acima do limite total. Ajuste os valores nos filtros.');
   if(tab==='moradia'&&[feed.ad,feed.casas,feed.apartamentos].some(s=>s.degraded||!fresh(s.checked,6)))issues.push('Parte dos catálogos não foi atualizada. Veja as datas em Fontes.');
   $('warning').textContent=issues.join(' ');$('warning').hidden=!issues.length;
   const hints=[];
-  if(tab==='moradia'&&people>1)hints.push(people===4?'A partir de 3 quartos. Um pode ser compartilhado.':'Pelo menos um quarto por pessoa.');
-  if(tab==='vagas')hints.push('Fonte: 123Vagas. Confira os prazos no anúncio.');
+  if(tab==='moradia'&&people>1&&!extra.rooms)hints.push(people===4?'A partir de 3 quartos. Ajuste em Filtros.':'Um quarto por pessoa ou mais. Ajuste em Filtros.');
+  if(tab==='moradia'&&(extra.shareCap||people>1))hints.push('O valor por pessoa inclui os encargos conhecidos.');
+  if(tab==='vagas'&&extra.experience==='none')hints.push('Apenas anúncios que a fonte classifica como sem exigência de experiência.');
+  if(tab==='vagas'&&extra.source==='Emprego Certo'){
+    const seats=displayed.reduce((sum,x)=>sum+(x.openings||0),0);
+    if(seats)hints.push(seats+(seats===1?' vaga':' vagas')+' nos anúncios selecionados.');
+  }
   if(tab==='empresas')hints.push('Diretório de contatos. A inclusão não indica vaga aberta.');
   if(sharedList&&[...sharedList].some(id=>!get(id)))hints.push('Algumas opções saíram do guia desde o envio.');
   $('filters').innerHTML=(sharedList?'<a href="#salvos" class="btn border">Meus favoritos</a>':'')+
     (tab==='salvos'&&displayed.length?btn('list',icon('share')+'Compartilhar lista','btn primary'):'')+
     (hints.length?'<span>'+hints.join(' ')+'</span>':'')+
-    (term||max||$('people').selectedIndex||$('order').selectedIndex?btn('reset','Limpar filtros','plain'):'');
+    (canShare?btn('search',icon('share')+'Compartilhar filtros','plain'):'')+
+    (term||max||active||$('people').selectedIndex||$('order').selectedIndex?btn('reset','Limpar filtros','plain'):'');
   renderList();
   mapState();
 }
@@ -157,14 +242,18 @@ function card(x,index){
   const home=x.type==='moradia',job=x.type==='vagas';
   const title=home?x.zone:job?caps(x.title):x.name;
   const subtitle=home?(x.kind+(x.street?' • '+x.street:'')):job?caps(x.company):x.street;
-  const ic=job?'work':x.group==='Games'||x.group==='PC gamer'?'game':x.group==='Eletrônicos'?'store':'pc';
+  const portal=job&&(x.via.find(v=>v.name===$('source')?.value)?.name||x.source);
+  const ic=job?(x.group==='Tecnologia'?'pc':x.group==='Comércio'?'store':'work'):x.group==='Games'||x.group==='PC gamer'?'game':x.group==='Eletrônicos'?'store':'pc';
   const image=home?facade(x.kind,index):'<div class="symbol sym'+index%3+'">'+icon(ic)+'</div>';
-  const desc=home?spec('bed',beds(x))+(x.area?spec('size',x.area+' m²'):''):'<span class="tag">'+esc(x.group)+'</span>';
+  const desc=home?spec('bed',beds(x))+(x.area?spec('size',x.area+' m²'):''):'<span class="tag">'+esc(x.group)+'</span>'+
+    (job&&x.contract&&x.contract!=='Não informado'?'<span>'+esc(x.contract)+'</span>':'')+
+    (job&&x.experience==='Sem experiência exigida'?'<span class="entry">Sem experiência</span>':'');
   const right=home?'<div class="price">'+money(x.price)+'<small>/mês</small></div>'+(people>1?'<span class="shareprice">'+money(amount(x)/people)+' por pessoa</span>':''):
-    job?spec('clock',dateBR(x.date)):spec('pin',x.whatsapp?'WhatsApp':x.phone?'Telefone':'Ver no mapa');
-  return '<article class="card" data-row="'+esc(x.id)+'" style="animation-delay:'+Math.min(index,5)*24+'ms">'+image+
+    job?spec('clock',dateBR(x.date))+'<span class="portalName">'+esc(portal)+(x.via.length>1?' +'+(x.via.length-1):'')+'</span>':spec('pin',x.whatsapp?'WhatsApp':x.phone?'Telefone':'Ver no mapa');
+  const pay=job&&(x.salary||x.openings)?'<div class="jobPay">'+esc([x.salary,x.openings?x.openings+(x.openings===1?' vaga':' vagas'):''].filter(Boolean).join(' · '))+'</div>':'';
+  return '<article class="card'+(job?' jobCard':'')+'" data-row="'+esc(x.id)+'" style="animation-delay:'+Math.min(index,5)*24+'ms">'+image+
     '<div class="body"><h3>'+btn('item',esc(title),'open',x.id)+'</h3>'+
-    '<p class="sub">'+esc(subtitle)+'</p><div class="spec">'+desc+'</div><div class="cardFoot">'+right+'</div></div>'+heart(x.id)+'</article>';
+    '<p class="sub">'+esc(subtitle)+'</p><div class="spec">'+desc+'</div>'+pay+'<div class="cardFoot">'+right+'</div></div>'+heart(x.id)+'</article>';
 }
 function renderList(){
   if(!displayed.length){
@@ -174,7 +263,7 @@ function renderList(){
       (emptySaved?'<a href="#moradia" class="btn primary">Explorar imóveis</a>':btn('reset','Limpar filtros'))+'</div>';
   }else $('list').innerHTML=displayed.slice(0,limit).map(card).join('');
   $('more').innerHTML=(limit<displayed.length?btn('more','Ver mais resultados'):'')+
-    (tab==='vagas'?link('https://rondoniasocial.ro.gov.br/empregocerto/vagas','Portal estadual de vagas','btn border'):'');
+    (tab==='vagas'?link(portals.sine[1],'Ver portal estadual','btn border'):'');
 }
 function updateHeart(){
   const count=[...saved].filter(id=>get(id)).length;
@@ -235,10 +324,20 @@ function openItem(x,fromList=false){
       '<p class="muted">A rota parte da rua ou do bairro, sem o número da casa. Ajuste o endereço no mapa antes de sair.</p>'+
       btn('simulate',icon('calc')+'Calcular minha parte','btn dark',x.id);
   }else if(job){
-    html+='<h3>'+esc(caps(x.company))+'</h3><p>Ariquemes, RO • Publicado em '+dateBR(x.date)+'</p>'+
-    '<p>Confira as atividades, a jornada, os requisitos de idade e a data limite na página da vaga. A candidatura é feita fora do guia.</p>'+
-    section(link(x.url,'Ver vaga no 123Vagas','btn primary')+heart(x.id)+shareButton())+
-    '<p class="muted">Consulta ao 123Vagas em '+dateBR(x.checked)+'. A empresa pode encerrar as inscrições antes da próxima atualização.</p>';
+    const sine=x.source==='Emprego Certo';
+    const facts=[['Tipo de vaga',x.contract],['Modalidade',x.mode],['Postos anunciados',x.openings],
+      ['Remuneração',x.salary],['Escolaridade mínima',x.education],['Experiência',x.experience],
+      ['Inscrições até',x.until?dateBR(x.until):'']];
+    const summary=facts.filter(([,val])=>val&&val!=='Não informado').map(([label,val])=>line(label,esc(val))).join('');
+    const via=x.via.slice().sort((a,b)=>Number(b.name===$('source')?.value)-Number(a.name===$('source')?.value));
+    html+='<h3>'+esc(caps(x.company))+'</h3><p>Ariquemes, RO · Publicação em '+dateBR(x.date)+'</p>'+
+      (summary?'<div class="box">'+summary+'</div>':'')+
+      (sine?'<p>O Emprego Certo exige login para mostrar o empregador e registrar seu interesse. A ficha pública pode ser consultada sem cadastro.</p>':'')+
+      (x.salary&&x.salarySource?'<p class="muted">Faixa divulgada por '+esc(x.salarySource)+'.</p>':'')+
+      '<p class="muted">Confira a idade exigida, os requisitos e a disponibilidade no portal de origem. A candidatura acontece por lá.</p>'+
+      section(via.map((v,index)=>link(v.url,esc(v.name),index?'btn border':'btn primary')).join('')+heart(x.id)+shareButton())+
+      '<p class="muted">'+via.map(v=>esc(v.name)+' consultado em '+dateBR(v.checked)).join(' · ')+'.</p>'+
+      '<a class="resumeLink" href="./curriculo.html#'+encodeURIComponent(x.id)+'" target="_blank" rel="noopener">'+icon('resume')+'Montar currículo para esta vaga'+icon('external')+'</a>';
   }else{
     html+='<p>'+esc(x.street)+' • Ariquemes, RO</p><p class="notice">Este contato comercial não representa uma vaga aberta.</p>'+
       section((x.whatsapp?link(x.whatsapp,'WhatsApp','btn primary'):'')+(x.phone?'<a class="btn border" href="tel:+55'+x.phone.replace(/\D/g,'')+'">'+esc(x.phone)+'</a>':'')+
@@ -338,6 +437,13 @@ function shareList(){
     '<p class="muted">O link contém apenas códigos dos itens. Preços e disponibilidade acompanham o catálogo.</p>');
   $('listURL').onclick=()=>$('listURL').select();
 }
+function shareSearch(){
+  const url=location.href.split('#')[0]+searchHash();
+  show('<h2 id="dTitle">Compartilhar filtros</h2><p>Quem abrir verá os resultados atualizados com as opções selecionadas. O texto digitado na busca fica de fora.</p>'+
+    '<label class="input">Link da busca<input id="listURL" readonly value="'+esc(url)+'"></label>'+
+    section(shareButton()+(navigator.share?btn('native','Compartilhar…','btn primary'):'')));
+  $('listURL').onclick=()=>$('listURL').select();
+}
 async function copy(){
   const url=shareURL();
   try{await navigator.clipboard.writeText(url);notify('Link copiado')}
@@ -347,15 +453,15 @@ async function copy(){
   }
 }
 function about(){
-  const row=(title,s,days,url)=>line(link(url,title),fresh(s.checked,days)?dateBR(s.checked):'Pausada')+
-    (s.degraded?'<p class="muted">A leitura mais recente falhou. A data indica o último resultado válido.</p>':'');
+  const row=(title,s,days,url)=>line(link(url,title),fresh(s?.checked,days)?dateBR(s.checked):'Pausada')+
+    (s?.degraded?'<p class="muted">A consulta mais recente ficou incompleta. Verifique a data das fichas.</p>':'');
   show('<h2 id="dTitle">Fontes e atualizações</h2><p>Este guia independente aponta para os anúncios originais. Não intermediamos aluguéis nem contratações.</p>'+
     '<h3>Última consulta automática</h3>'+
-    row('123Vagas',feed.jobs,4,'https://www.123vagas.com.br/vagas/ariquemes-ro')+
+    Object.entries(portals).map(([key,[name,url]])=>row(name,feed[key],4,url)).join('')+
     row('AD Imóveis',feed.ad,6,'https://adimoveisro.com.br/aluguel/residencial/ariquemes/')+
     row('Aislan Santos • Casas',feed.casas,6,'https://aislansantosimoveis.com.br/imovel/locacao/casa')+
     row('Aislan Santos • Apartamentos',feed.apartamentos,6,'https://aislansantosimoveis.com.br/imovel/locacao/apartamento')+
-    '<p class="muted">A busca diária cobre uma seleção de anúncios de Ariquemes. O 123Vagas reúne anúncios de outras fontes. A publicação pode permanecer na origem depois do encerramento.</p>'+
+    '<p class="muted">Duas consultas por dia cobrem uma seleção de anúncios de Ariquemes. Anúncios de cargo e empresa equivalentes são agrupados. A fonte pode manter uma ficha após o encerramento. A área é uma classificação do guia.</p>'+
     '<h3>Seleção manual</h3><p>Aluguéis da Mendes &amp; Campos, Bruni e OLX consultados em '+dateBR(manual.reviewed)+'. As fichas manuais saem após 30 dias sem revisão. Contatos comerciais de 13/12/2026, pesquisados em sites das empresas, guias locais e mapas.</p>'+
     '<h3>Mapa</h3><p>Marcadores residenciais são estimativas por bairro a partir de '+link('https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/Municipio/11_RO/','IBGE • CNEFE 2022')+'. Empresas têm localização aproximada. Mapa © colaboradores do '+link('https://www.openstreetmap.org/copyright','OpenStreetMap')+'. As ilustrações não representam a aparência dos imóveis.</p>'+
     '<h3>Outros caminhos</h3>'+section(link('https://rondoniasocial.ro.gov.br/empregocerto/vagas','Emprego Certo','btn border')+
@@ -363,6 +469,7 @@ function about(){
 }
 function privacy(){
   show('<h2 id="dTitle">Privacidade e cuidados</h2><h3>Suas informações</h3><p>O guia não pede cadastro. Os favoritos ficam no navegador. A renda e o transporte são usados somente enquanto a simulação está aberta. O link gerado inclui os gastos compartilhados, sem os campos pessoais.</p>'+
+    '<p>O currículo é gerado no aparelho. O guia não armazena seus dados de contato e não envia o PDF a empregadores.</p>'+
     '<p>Esta página é hospedada no GitHub Pages. Ao carregar o mapa, o navegador solicita imagens do OpenStreetMap. Links externos levam a serviços com suas próprias políticas.</p>'+
     '<h3>Moradia</h3><p>Peça uma visita, confira endereço, taxas e condições de entrada. Evite pagamentos antecipados a desconhecidos. Se for menor de idade, envolva um responsável ao avaliar a locação.</p>'+
     '<h3>Trabalho</h3><p>Confira o canal oficial, a idade exigida e as atividades antes de se candidatar. Não pague taxas para participar de uma seleção. Não publique currículo, documentos ou telefones pessoais em sugestões no GitHub.</p>'+
@@ -373,10 +480,13 @@ document.addEventListener('click',event=>{
   if(!b||!db)return;
   const {action,id}=b.dataset;
   switch(action){
-    case 'reset': setupFilters();filter();break;
+    case 'reset':
+      if(tab==='moradia'||tab==='vagas')history.replaceState(null,'','#'+tab);
+      setupFilters();filter();break;
     case 'more': limit+=12;renderList();break;
     case 'item': openItem(get(id),true);break;
     case 'list': shareList();break;
+    case 'search': shareSearch();break;
     case 'native': navigator.share({title:'Primeiro Passo • Ariquemes',url:shareURL()}).catch(e=>{if(e.name!=='AbortError')notify('Use o botão Copiar link')});break;
     case 'heart': save(id);break;
     case 'simulate': simulate(id);break;

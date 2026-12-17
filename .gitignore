@@ -3,6 +3,7 @@ __pycache__/
 .env*
 node_modules/
 .cache/
+.ultimo/
 *.log
 *.zip
 *.pem

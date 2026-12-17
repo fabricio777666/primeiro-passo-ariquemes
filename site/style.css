@@ -205,3 +205,63 @@ h1{letter-spacing:-.047em}
 @media(max-width:620px){h1 br{display:block}.city{margin:0 auto 0}.card h3{letter-spacing:-.48px}.sub{margin-right:6px}.invite{font-size:14px}}
 @media(min-width:1061px){.city{bottom:10px;width:56%}}
 @media(prefers-reduced-motion:reduce){.car,.cloud{animation:none}}
+#refine{padding:8px 14px;min-height:40px;border-radius:10px}
+#refine[aria-expanded=true],.pill[aria-pressed=true]{background:var(--lav);color:var(--blue);border-color:#aaa9e9}
+#advanced{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:15px 18px;background:#fff;border:1px solid var(--rule);border-radius:16px;margin-bottom:16px;animation:arrive .2s ease-out}
+body[data-page=vagas] #advanced{grid-template-columns:repeat(5,minmax(0,1fr))}
+#advanced .input{margin:0;color:var(--dim)}
+#advanced select{color:var(--ink);padding:10px;font-size:14px;min-height:42px}
+#jobShortcuts,.shortcuts,.resumeLink{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#jobShortcuts{justify-content:space-between;margin:0 0 16px}
+.shortcuts .pill{font-size:13px;min-height:38px;transition:color .15s,background .15s,border-color .15s}
+.shortcuts .pill:disabled{display:none}
+.resumeLink{font-size:14px;font-weight:750;color:var(--blue);padding:6px 0;width:fit-content}
+.resumeLink:hover{text-decoration:underline}
+.resumeLink svg:last-child{width:16px;height:16px}
+.card.jobCard{align-items:flex-start;padding:22px}
+.jobCard .body{display:flex;flex-direction:column;align-self:stretch}
+.jobCard .symbol{width:48px;height:48px}
+.jobCard .spec{margin-block:11px}
+.jobCard .entry{color:var(--blue);font-size:12px;font-weight:700}
+.jobCard .cardFoot{border-top:1px solid #ebedf3;padding-top:12px;margin-top:auto}
+.jobPay{font-weight:750;font-size:15px;color:var(--green);margin-bottom:12px}
+.portalName{font-size:12px;color:var(--dim);font-weight:600}
+.tools .sort{flex-wrap:wrap}
+.line strong{text-align:right}
+@media(max-width:1020px){#advanced,body[data-page=vagas] #advanced{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){
+ #advanced,body[data-page=vagas] #advanced{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:12px}
+ #advanced select{font-size:13px}
+ #advanced .input{font-size:12px}
+ .tools .sort{gap:7px}
+ .tools .order{min-width:0;margin-right:auto}
+ #refine,#mapToggle{font-size:13px;min-height:38px;padding:8px 10px;gap:5px}
+ .card.jobCard{padding:16px;gap:12px}
+ .jobCard .symbol{width:36px;height:36px;border-radius:11px}
+ #jobShortcuts,.shortcuts{gap:6px}
+ .shortcuts .pill{padding:7px 10px;font-size:12px}
+ .shortcuts{padding:3px 0}
+ .jobCard .sub{margin-right:6px}
+ .jobCard .cardFoot,.jobPay{font-size:13px}
+ .jobCard .portalName,.jobCard .cardFoot span:has(svg){font-size:12px}
+}
+@media(max-width:500px){
+ #jobShortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .shortcuts{display:contents}
+ .shortcuts .pill{padding:7px 3px;white-space:normal;justify-content:center}
+ #jobShortcuts .resumeLink{font-size:12px;justify-content:center;padding:7px 3px;gap:4px;min-height:38px;width:auto}
+ #jobShortcuts .resumeLink i:last-child{display:none}
+ .tools .sort{flex-wrap:nowrap}
+ .tools .order{flex:1;gap:2px}
+ .order select{width:100%;min-width:0;text-overflow:ellipsis}
+ #refine,#mapToggle{padding:7px 9px;flex-shrink:0}
+ .sort svg{width:16px;height:16px}
+ .jobCard .spec{gap:7px 10px}
+}
+@media(max-width:390px){
+ .tools .order svg,.sort #mapToggle svg{display:none}
+ #refine,#mapToggle{padding:6px 8px;font-size:12px}
+ .card.jobCard{gap:8px;padding:12px}
+ .jobCard .symbol{width:30px;height:30px}
+ .jobCard .symbol svg{width:17px;height:17px}
+}

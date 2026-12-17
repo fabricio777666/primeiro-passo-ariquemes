@@ -273,6 +273,121 @@
       "id": "m-ca0916",
       "street": "Av. Moema",
       "extra": "Dois banheiros. Também à venda."
+    },
+    {
+      "zone": "Setor 03",
+      "kind": "Apartamento",
+      "rooms": 1,
+      "price": 900,
+      "area": "39,24",
+      "source": "Mendes & Campos",
+      "code": "AP0072",
+      "urls": [
+        "https://www.mendesecampos.com.br/imovel/apartamento-ariquemes-1-quarto-39-m/AP0072-MEN4"
+      ],
+      "id": "m-ap0072",
+      "street": "Rua Natal"
+    },
+    {
+      "zone": "Setor 04",
+      "kind": "Casa",
+      "rooms": 1,
+      "price": 1000,
+      "area": "46",
+      "source": "Mendes & Campos",
+      "code": "CA1344",
+      "urls": [
+        "https://www.mendesecampos.com.br/imovel/casa-ariquemes-1-quarto-46-m/CA1344-MEN4"
+      ],
+      "id": "m-ca1344",
+      "street": "Avenida Juscelino Kubitschek"
+    },
+    {
+      "zone": "Jardim Zona Sul",
+      "kind": "Casa",
+      "rooms": 2,
+      "price": 1700,
+      "area": "90,7",
+      "source": "Mendes & Campos",
+      "code": "CA1346",
+      "urls": [
+        "https://www.mendesecampos.com.br/imovel/casa-ariquemes-2-quartos-91-m/CA1346-MEN4"
+      ],
+      "id": "m-ca1346",
+      "street": "Rua 40"
+    },
+    {
+      "zone": "Setor 04",
+      "kind": "Casa",
+      "rooms": 2,
+      "price": 2000,
+      "area": "110",
+      "source": "Mendes & Campos",
+      "code": "CA1345",
+      "urls": [
+        "https://www.mendesecampos.com.br/imovel/casa-ariquemes-2-quartos-110-m/CA1345-MEN4"
+      ],
+      "id": "m-ca1345",
+      "street": "Avenida Juscelino Kubitschek"
+    },
+    {
+      "zone": "Setor 04",
+      "kind": "Casa",
+      "rooms": 2,
+      "price": 2200,
+      "area": "70",
+      "source": "Mendes & Campos",
+      "code": "CA1343",
+      "urls": [
+        "https://www.mendesecampos.com.br/imovel/casa-ariquemes-2-quartos-70-m/CA1343-MEN4"
+      ],
+      "id": "m-ca1343",
+      "street": "Avenida Juscelino Kubitschek"
+    },
+    {
+      "zone": "Setor 01",
+      "kind": "Casa",
+      "rooms": 2,
+      "price": 2300,
+      "area": "",
+      "source": "Bruni",
+      "code": "IM1058",
+      "urls": [
+        "https://bruniimoveis.com.br/imovel/imovel-disponivel-para-locacao-no-setor-01-em-ariquemes-ro-im1058"
+      ],
+      "id": "m-im1058",
+      "street": "",
+      "base": 2500,
+      "extra": "A ficha informa dois quartos, mas a descrição cita três suítes. Confirme a divisão com a imobiliária."
+    },
+    {
+      "zone": "Jardim Paulista",
+      "kind": "Casa",
+      "rooms": 3,
+      "price": 2900,
+      "area": "235",
+      "source": "Bruni",
+      "code": "IM1026",
+      "urls": [
+        "https://bruniimoveis.com.br/imovel/imovel-disponivel-para-locacao-no-bairro-jardim-paulista-em-ariquemes-ro-im1026"
+      ],
+      "id": "m-im1026",
+      "street": ""
+    },
+    {
+      "zone": "Jardim Eldorado",
+      "kind": "Casa",
+      "rooms": 2,
+      "price": 1600,
+      "area": "",
+      "source": "Bruni",
+      "code": "BRUNI-16324",
+      "urls": [
+        "https://bruniimoveis.com.br/imovel/imovel-disponivel-para-locacao-no-bairro-jardim-eldorado"
+      ],
+      "id": "m-bruni-16324",
+      "street": "",
+      "base": 1800
     }
   ]
 }

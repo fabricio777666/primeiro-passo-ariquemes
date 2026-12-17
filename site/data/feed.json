@@ -4,67 +4,135 @@
     "items": [
       {
         "id": "v153717",
+        "source": "123Vagas",
         "title": "Atendente de Venda Direta - O Boticário -Ariquemes",
         "company": "GRUPO FONTES - O BOTICÁRIO",
         "date": "2026-12-16",
+        "group": "Atendimento",
+        "url": "https://www.123vagas.com.br/vaga/atendente-de-venda-direta-ariquemes-153717",
+        "contract": "Não informado",
+        "key": "grupo fontes o boticario|atendente de venda direta",
+        "mode": "Presencial"
+      },
+      {
+        "id": "v153456",
+        "source": "123Vagas",
+        "title": "Gerente Comercial - Loja Royal",
+        "company": "PROTAGONIZE GENTE E GESTAO LTDA",
+        "date": "2026-12-15",
         "group": "Comércio",
-        "url": "https://www.123vagas.com.br/vaga/atendente-de-venda-direta-ariquemes-153717"
+        "url": "https://www.123vagas.com.br/vaga/gerente-comercial-ariquemes-ro-153456",
+        "contract": "Não informado",
+        "key": "protagonize gente e gestao|gerente comercial loja royal",
+        "mode": "Presencial"
       },
       {
         "id": "v148230",
+        "source": "123Vagas",
         "title": "CONSULTOR(A) TÉCNICO(A) COMERCIAL (PECUÁRIA) - ARIQUEMES/RO",
         "company": "TIMAC Agro Brasil",
         "date": "2026-12-10",
         "group": "Comércio",
-        "url": "https://www.123vagas.com.br/vaga/consultor-tecnico-comercial-ariquemes-ro-148230"
+        "url": "https://www.123vagas.com.br/vaga/consultor-tecnico-comercial-ariquemes-ro-148230",
+        "contract": "Efetivo ou CLT",
+        "key": "timac agro brasil|consultor a tecnico a comercial pecuaria",
+        "mode": "Presencial"
       },
       {
         "id": "v148200",
+        "source": "123Vagas",
         "title": "ASSISTENTE ADMINISTRATIVO PÓS VENDAS / PEÇAS",
         "company": "DINAMICA EQUIPAMENTOS DE CONSTRUCAO E REPRESENTACAO LTDA",
         "date": "2026-12-10",
         "group": "Administrativo",
-        "url": "https://www.123vagas.com.br/vaga/assistente-administrativo-pos-vendas-ariquemes-ro-148200"
+        "url": "https://www.123vagas.com.br/vaga/assistente-administrativo-pos-vendas-ariquemes-ro-148200",
+        "contract": "Não informado",
+        "key": "dinamica equipamentos de construcao e representacao|assistente administrativo pos vendas pecas",
+        "mode": "Presencial"
       },
       {
         "id": "v148467",
+        "source": "123Vagas",
         "title": "ASSISTENTE ADM DE SERVIÇOS - GARANTIA",
         "company": "DINAMICA EQUIPAMENTOS DE CONSTRUCAO E REPRESENTACAO LTDA",
         "date": "2026-12-10",
         "group": "Administrativo",
-        "url": "https://www.123vagas.com.br/vaga/assistente-adm-servicos-ariquemes-ro-148467"
+        "url": "https://www.123vagas.com.br/vaga/assistente-adm-servicos-ariquemes-ro-148467",
+        "contract": "Não informado",
+        "key": "dinamica equipamentos de construcao e representacao|assistente administrativo de servicos garantia",
+        "mode": "Presencial"
       },
       {
         "id": "v148454",
+        "source": "123Vagas",
         "title": "Caixa Loja - O Boticário IG Shopping Ariquemes",
         "company": "GRUPO FONTES - O BOTICÁRIO",
         "date": "2026-12-10",
-        "group": "Comércio",
-        "url": "https://www.123vagas.com.br/vaga/caixa-loja-o-boticario-ariquemes-ro-148454"
+        "group": "Atendimento",
+        "url": "https://www.123vagas.com.br/vaga/caixa-loja-o-boticario-ariquemes-ro-148454",
+        "contract": "Não informado",
+        "key": "grupo fontes o boticario|caixa loja o boticario ig shopping",
+        "mode": "Presencial"
       },
       {
         "id": "v142705",
+        "source": "123Vagas",
         "title": "Crediarista - Ariquemes/RO",
         "company": "Novalar Eletrodomesticos",
         "date": "2026-12-03",
-        "group": "Administrativo",
-        "url": "https://www.123vagas.com.br/vaga/crediarista-ariquemes-ro-142705"
+        "group": "Finanças e jurídico",
+        "url": "https://www.123vagas.com.br/vaga/crediarista-ariquemes-ro-142705",
+        "contract": "Não informado",
+        "key": "novalar eletrodomesticos|crediarista",
+        "mode": "Presencial"
       },
       {
         "id": "v129642",
+        "source": "123Vagas",
         "title": "Assistente Contábil - Ariquemes/RO",
         "company": "Novalar Eletrodomesticos",
         "date": "2026-11-17",
-        "group": "Administrativo",
-        "url": "https://www.123vagas.com.br/vaga/assistente-contabil-ariquemes-ro-129642"
+        "group": "Finanças e jurídico",
+        "url": "https://www.123vagas.com.br/vaga/assistente-contabil-ariquemes-ro-129642",
+        "contract": "Não informado",
+        "key": "novalar eletrodomesticos|assistente contabil",
+        "mode": "Presencial"
       },
       {
         "id": "v126564",
+        "source": "123Vagas",
         "title": "JOVEM APRENDIZ",
         "company": "DINAMICA EQUIPAMENTOS DE CONSTRUCAO E REPRESENTACAO LTDA",
         "date": "2026-11-12",
         "group": "Aprendiz e estágio",
-        "url": "https://www.123vagas.com.br/vaga/jovem-aprendiz-ariquemes-ro-126564"
+        "url": "https://www.123vagas.com.br/vaga/jovem-aprendiz-ariquemes-ro-126564",
+        "contract": "Aprendiz",
+        "key": "dinamica equipamentos de construcao e representacao|jovem aprendiz",
+        "mode": "Presencial"
+      },
+      {
+        "id": "v125970",
+        "source": "123Vagas",
+        "title": "REPRESENTANTE COMERCIAL AUTONOMO",
+        "company": "Disdal distribuidora RO",
+        "date": "2026-11-12",
+        "group": "Comércio",
+        "url": "https://www.123vagas.com.br/vaga/representante-comercial-autonomo-ariquemes-ro-125970",
+        "contract": "PJ ou autônomo",
+        "key": "disdal distribuidora|representante comercial autonomo",
+        "mode": "Presencial"
+      },
+      {
+        "id": "v124336",
+        "source": "123Vagas",
+        "title": "SUPERVISOR COMERCIAL",
+        "company": "WORLDNET SERVICOS DE TELECOMUNICACOES LTDA",
+        "date": "2026-11-09",
+        "group": "Comércio",
+        "url": "https://www.123vagas.com.br/vaga/supervisor-comercial-ariquemes-ro-124336",
+        "contract": "Não informado",
+        "key": "worldnet servicos de telecomunicacoes|supervisor comercial",
+        "mode": "Presencial"
       }
     ]
   },
@@ -120,6 +188,85 @@
         "tax": 35.51
       },
       {
+        "id": "ad8",
+        "kind": "Sobrado",
+        "source": "AD Imóveis",
+        "code": "8",
+        "price": 1833.0,
+        "rooms": 2,
+        "zone": "Setor 03",
+        "street": "Rua São Vicente",
+        "area": "136",
+        "urls": [
+          "https://adimoveisro.com.br/imovel/8/sobrado-2-quartos-setor-03-ariquemes/"
+        ],
+        "annual": 472.22
+      },
+      {
+        "id": "ad4683",
+        "kind": "Casa",
+        "source": "AD Imóveis",
+        "code": "4683",
+        "price": 2008.0,
+        "rooms": 2,
+        "zone": "Jardim Bela Vista",
+        "street": "Rua Porto De Galinhas",
+        "area": "90",
+        "urls": [
+          "https://adimoveisro.com.br/imovel/4683/casa-2-quartos-jardim-bela-vista-ariquemes/"
+        ],
+        "annual": 772.57,
+        "tax": 22.36
+      },
+      {
+        "id": "ad4704",
+        "kind": "Casa",
+        "source": "AD Imóveis",
+        "code": "4704",
+        "price": 2208.0,
+        "rooms": 2,
+        "zone": "Jardim Jorge Teixeira",
+        "street": "Rua Iara",
+        "area": "92",
+        "urls": [
+          "https://adimoveisro.com.br/imovel/4704/casa-2-quartos-jardim-jorge-teixeira-ariquemes/"
+        ],
+        "annual": 784.25,
+        "tax": 28.8
+      },
+      {
+        "id": "ad2935",
+        "kind": "Casa",
+        "source": "AD Imóveis",
+        "code": "2935",
+        "price": 2308.0,
+        "rooms": 2,
+        "zone": "Jardim Europa",
+        "street": "Avenida Jundiaí",
+        "area": "80",
+        "urls": [
+          "https://adimoveisro.com.br/imovel/2935/casa-2-quartos-jardim-europa-ariquemes/"
+        ],
+        "annual": 907.43,
+        "tax": 54.69
+      },
+      {
+        "id": "ad4705",
+        "kind": "Casa",
+        "source": "AD Imóveis",
+        "code": "4705",
+        "price": 3508.0,
+        "rooms": 3,
+        "zone": "Jardim Paulista",
+        "street": "Avenida São Paulo",
+        "area": "128",
+        "urls": [
+          "https://adimoveisro.com.br/imovel/4705/casa-3-quartos-jardim-paulista-ariquemes/"
+        ],
+        "annual": 1171.17,
+        "tax": 21.81
+      },
+      {
         "id": "ad4699",
         "kind": "Apartamento",
         "source": "AD Imóveis",
@@ -152,35 +299,200 @@
         "tax": 16.8
       },
       {
-        "id": "ad8",
-        "kind": "Sobrado",
+        "id": "ad2826",
+        "kind": "Apartamento",
         "source": "AD Imóveis",
-        "code": "8",
-        "price": 1833.0,
+        "code": "2826",
+        "price": 2088.0,
         "rooms": 2,
         "zone": "Setor 03",
-        "street": "Rua São Vicente",
-        "area": "136",
+        "street": "Rua Aracajú",
+        "area": "100",
         "urls": [
-          "https://adimoveisro.com.br/imovel/8/sobrado-2-quartos-setor-03-ariquemes/"
+          "https://adimoveisro.com.br/imovel/2826/apartamento-1-quarto-setor-03-ariquemes/"
         ],
-        "annual": 472.22
+        "annual": 529.52,
+        "tax": 26.61
       },
       {
-        "id": "ad4683",
-        "kind": "Casa",
+        "id": "ad172",
+        "kind": "Apartamento",
         "source": "AD Imóveis",
-        "code": "4683",
-        "price": 2008.0,
+        "code": "172",
+        "price": 2208.0,
         "rooms": 2,
-        "zone": "Jardim Bela Vista",
-        "street": "Rua Porto De Galinhas",
+        "zone": "Jardim Paulista",
+        "street": "Rua Presidente Prudente",
+        "area": "70",
+        "urls": [
+          "https://adimoveisro.com.br/imovel/172/apartamento-2-quartos-jardim-paulista-ariquemes/"
+        ],
+        "tax": 27.45
+      },
+      {
+        "id": "ad4729",
+        "kind": "Apartamento",
+        "source": "AD Imóveis",
+        "code": "4729",
+        "price": 2675.0,
+        "rooms": 2,
+        "zone": "Setor 03",
+        "street": "Rua Recife",
+        "area": "76",
+        "urls": [
+          "https://adimoveisro.com.br/imovel/4729/apartamento-1-quarto-setor-03-ariquemes/"
+        ],
+        "annual": 661.46,
+        "tax": 61.41
+      },
+      {
+        "id": "ad4677",
+        "kind": "Apartamento",
+        "source": "AD Imóveis",
+        "code": "4677",
+        "price": 3508.0,
+        "rooms": 2,
+        "zone": "Setor 01",
+        "street": "Rua Acácia",
         "area": "90",
         "urls": [
-          "https://adimoveisro.com.br/imovel/4683/casa-2-quartos-jardim-bela-vista-ariquemes/"
+          "https://adimoveisro.com.br/imovel/4677/apartamento-2-quartos-edificio-masserata-setor-01-ariquemes/"
         ],
-        "annual": 772.57,
-        "tax": 22.36
+        "annual": 736.24,
+        "tax": 37.19,
+        "condo": 600.0
+      },
+      {
+        "id": "ad4679",
+        "kind": "Apartamento",
+        "source": "AD Imóveis",
+        "code": "4679",
+        "price": 5008.0,
+        "rooms": 3,
+        "zone": "Setor 01",
+        "street": "Rua Acácia",
+        "area": "93",
+        "urls": [
+          "https://adimoveisro.com.br/imovel/4679/apartamento-3-quartos-edificio-masserata-setor-01-ariquemes/"
+        ],
+        "annual": 1185.58,
+        "tax": 49.96,
+        "condo": 600.0
+      },
+      {
+        "id": "ad82",
+        "kind": "Casa",
+        "source": "AD Imóveis",
+        "code": "82",
+        "price": 3508.0,
+        "rooms": 4,
+        "zone": "Jardim Europa",
+        "street": "Rua Polônia",
+        "area": "262",
+        "urls": [
+          "https://adimoveisro.com.br/imovel/82/casa-4-quartos-jardim-europa-ariquemes/"
+        ],
+        "annual": 1171.17,
+        "tax": 72.23
+      },
+      {
+        "id": "ad4746",
+        "kind": "Sobrado",
+        "source": "AD Imóveis",
+        "code": "4746",
+        "price": 4008.0,
+        "rooms": 3,
+        "zone": "Setor 03",
+        "street": "Rua Jacundá",
+        "area": "490",
+        "urls": [
+          "https://adimoveisro.com.br/imovel/4746/sobrado-3-quartos-setor-03-ariquemes/"
+        ],
+        "annual": 1324.5,
+        "tax": 152.15
+      },
+      {
+        "id": "ad4684",
+        "kind": "Casa",
+        "source": "AD Imóveis",
+        "code": "4684",
+        "price": 4508.0,
+        "rooms": 3,
+        "zone": "Setor 01",
+        "street": "Rua Castanheira",
+        "area": "173",
+        "urls": [
+          "https://adimoveisro.com.br/imovel/4684/casa-3-quartos-setor-01-ariquemes/"
+        ],
+        "annual": 1477.74,
+        "tax": 64.54
+      },
+      {
+        "id": "ad132",
+        "kind": "Sobrado",
+        "source": "AD Imóveis",
+        "code": "132",
+        "price": 5008.0,
+        "rooms": 3,
+        "zone": "Setor 03",
+        "street": "Rua Vitória",
+        "area": "247",
+        "urls": [
+          "https://adimoveisro.com.br/imovel/132/sobrado-3-quartos-setor-03-ariquemes/"
+        ],
+        "annual": 1631.1,
+        "tax": 22.27
+      },
+      {
+        "id": "ad2451",
+        "kind": "Casa",
+        "source": "AD Imóveis",
+        "code": "2451",
+        "price": 5508.0,
+        "rooms": 3,
+        "zone": "Jardim Jorge Teixeira",
+        "street": "Avenida Rio Branco",
+        "area": "472",
+        "urls": [
+          "https://adimoveisro.com.br/imovel/2451/casa-jardim-jorge-teixeira-ariquemes/"
+        ],
+        "annual": 1781.92,
+        "tax": 105.9
+      },
+      {
+        "id": "ad3061",
+        "kind": "Sobrado",
+        "source": "AD Imóveis",
+        "code": "3061",
+        "price": 5308.0,
+        "rooms": 3,
+        "zone": "Condomínio São Paulo",
+        "street": "Rua Bragança Paulista",
+        "area": "480",
+        "urls": [
+          "https://adimoveisro.com.br/imovel/3061/sobrado-3-quartos-condominio-sao-paulo-condominio-sao-paulo-ariquemes/"
+        ],
+        "extra": "A ficha diverge sobre o número de suítes. Confirme a distribuição dos quartos.",
+        "annual": 1745.4,
+        "tax": 135.01,
+        "condo": 357.0
+      },
+      {
+        "id": "ad109",
+        "kind": "Casa",
+        "source": "AD Imóveis",
+        "code": "109",
+        "price": 6508.0,
+        "rooms": 4,
+        "zone": "Jardim Jorge Teixeira",
+        "street": "Rua Marabá",
+        "area": "420",
+        "urls": [
+          "https://adimoveisro.com.br/imovel/109/casa-4-quartos-jardim-jorge-teixeira-ariquemes/"
+        ],
+        "annual": 2090.99,
+        "tax": 71.19,
+        "condo": 1300.0
       }
     ]
   },
@@ -251,6 +563,32 @@
         "urls": [
           "https://aislansantosimoveis.com.br/imovel/4558473/casa-locacao-ariquemes-ro-setor-01"
         ]
+      },
+      {
+        "id": "as3071881",
+        "kind": "Casa",
+        "source": "Aislan Santos",
+        "code": "041/2024",
+        "price": 3500.0,
+        "rooms": 4,
+        "zone": "Bnh",
+        "street": "",
+        "urls": [
+          "https://aislansantosimoveis.com.br/imovel/3071881/casa-locacao-ariquemes-ro-bnh"
+        ]
+      },
+      {
+        "id": "as3175694",
+        "kind": "Casa",
+        "source": "Aislan Santos",
+        "code": "054/2024",
+        "price": 3500.0,
+        "rooms": 3,
+        "zone": "Condomínio São Paulo",
+        "street": "",
+        "urls": [
+          "https://aislansantosimoveis.com.br/imovel/3175694/casa-locacao-ariquemes-ro-condominio-sao-paulo-condominio-sao-paulo"
+        ]
       }
     ]
   },
@@ -268,6 +606,19 @@
         "street": "",
         "urls": [
           "https://aislansantosimoveis.com.br/imovel/2535637/apartamento-locacao-ariquemes-ro-setor-02"
+        ]
+      },
+      {
+        "id": "as4455088",
+        "kind": "Apartamento",
+        "source": "Aislan Santos",
+        "code": "032/2026",
+        "price": 900.0,
+        "rooms": 1,
+        "zone": "Setor 03",
+        "street": "",
+        "urls": [
+          "https://aislansantosimoveis.com.br/imovel/4455088/apartamento-locacao-ariquemes-ro-setor-03"
         ]
       },
       {
@@ -295,6 +646,819 @@
         "urls": [
           "https://aislansantosimoveis.com.br/imovel/1562029/apartamento-locacao-ariquemes-ro-setor-02"
         ]
+      }
+    ]
+  },
+  "agencia": {
+    "checked": "2026-12-17",
+    "items": [
+      {
+        "id": "ag75a84e464e964",
+        "source": "Agência Sertão",
+        "title": "Atendente de Venda Direta - o Boticário",
+        "company": "GRUPO FONTES - O BOTICÁRIO",
+        "date": "2026-12-16",
+        "group": "Atendimento",
+        "url": "https://agenciasertao.com/empregos/vaga/atendente-de-venda-direta-o-boticario-ariquemes-ariquemes-ro-ikkoqy5z2fdqfxtmvc2a/",
+        "contract": "Efetivo ou CLT",
+        "key": "grupo fontes o boticario|atendente de venda direta",
+        "mode": "Presencial"
+      },
+      {
+        "id": "ag983ff6c7bb8e1",
+        "source": "Agência Sertão",
+        "title": "Auxiliar de Estoque - Rondobras Ariquemes - Ro Filial 15",
+        "company": "Fortbras",
+        "date": "2026-12-15",
+        "group": "Estoque",
+        "url": "https://agenciasertao.com/empregos/vaga/auxiliar-de-estoque-rondobras-ariquemes-ro-filial-15-ariquemes-ro-xqlwsyxdrjtxzdhccazq/",
+        "contract": "Efetivo ou CLT",
+        "key": "fortbras|auxiliar de estoque rondobras filial 15",
+        "mode": "Presencial"
+      },
+      {
+        "id": "ag78b92398893a8",
+        "source": "Agência Sertão",
+        "title": "Gerente Comercial - Loja Royal",
+        "company": "PROTAGONIZE GENTE E GESTAO LTDA",
+        "date": "2026-12-15",
+        "group": "Comércio",
+        "url": "https://agenciasertao.com/empregos/vaga/gerente-comercial-loja-royal-ariquemes-ro-ons2o5rfyqgxtgvany6a/",
+        "contract": "Efetivo ou CLT",
+        "key": "protagonize gente e gestao|gerente comercial loja royal",
+        "mode": "Presencial"
+      },
+      {
+        "id": "ag0a9ef6ce18b30",
+        "source": "Agência Sertão",
+        "title": "Representante Comercial Autonomo",
+        "company": "Disdal distribuidora RO",
+        "date": "2026-12-15",
+        "group": "Comércio",
+        "url": "https://agenciasertao.com/empregos/vaga/representante-comercial-autonomo-ariquemes-ro-q7xtk5prkj563q7oryzq/",
+        "contract": "PJ ou autônomo",
+        "key": "disdal distribuidora|representante comercial autonomo",
+        "mode": "Presencial"
+      },
+      {
+        "id": "ag21406275f8bb5",
+        "source": "Agência Sertão",
+        "title": "Propagandista Vendedor (a)",
+        "company": "Força de Vendas Eurofarma",
+        "date": "2026-12-14",
+        "group": "Comércio",
+        "url": "https://agenciasertao.com/empregos/vaga/propagandista-vendedor-a-ariquemes-ro-ariquemes-ro-tdm4swamw5wmw3yv3xia/",
+        "contract": "Efetivo ou CLT",
+        "key": "forca de vendas eurofarma|propagandista vendedor a",
+        "mode": "Presencial"
+      },
+      {
+        "id": "agdabba0f97807d",
+        "source": "Agência Sertão",
+        "title": "Caixa Loja - o Boticário Ig Shopping Ariquemes",
+        "company": "GRUPO FONTES - O BOTICÁRIO",
+        "date": "2026-12-10",
+        "group": "Atendimento",
+        "url": "https://agenciasertao.com/empregos/vaga/caixa-loja-o-boticario-ig-shopping-ariquemes-ariquemes-ro-b66cwz34jmtpnaabx4eq/",
+        "contract": "Efetivo ou CLT",
+        "key": "grupo fontes o boticario|caixa loja o boticario ig shopping",
+        "mode": "Presencial"
+      },
+      {
+        "id": "agb404a3e413bef",
+        "source": "Agência Sertão",
+        "title": "Assistente Administrativo Pós Vendas / Peças",
+        "company": "DINAMICA EQUIPAMENTOS DE CONSTRUCAO E REPRESENTACAO LTDA",
+        "date": "2026-12-10",
+        "group": "Administrativo",
+        "url": "https://agenciasertao.com/empregos/vaga/assistente-administrativo-pos-vendas-pecas-ariquemes-ro-x2zl332zcdainu7xjiba/",
+        "contract": "Efetivo ou CLT",
+        "key": "dinamica equipamentos de construcao e representacao|assistente administrativo pos vendas pecas",
+        "mode": "Presencial"
+      },
+      {
+        "id": "ag9ecfcbe31a1fd",
+        "source": "Agência Sertão",
+        "title": "Assistente Adm de Serviços - Garantia",
+        "company": "DINAMICA EQUIPAMENTOS DE CONSTRUCAO E REPRESENTACAO LTDA",
+        "date": "2026-12-10",
+        "group": "Administrativo",
+        "url": "https://agenciasertao.com/empregos/vaga/assistente-adm-de-servicos-garantia-ariquemes-ro-3xjp33uaxi5op7fdtfoa/",
+        "contract": "Efetivo ou CLT",
+        "key": "dinamica equipamentos de construcao e representacao|assistente administrativo de servicos garantia",
+        "mode": "Presencial"
+      },
+      {
+        "id": "ag450025c300b6e",
+        "source": "Agência Sertão",
+        "title": "Auxiliar de Cobrança",
+        "company": "Novalar Eletrodomesticos",
+        "date": "2026-12-09",
+        "group": "Finanças e jurídico",
+        "url": "https://agenciasertao.com/empregos/vaga/auxiliar-de-cobranca-ariquemes-ro-ariquemes-ro-gxvexepsvuc2vkfetndq/",
+        "contract": "Efetivo ou CLT",
+        "key": "novalar eletrodomesticos|auxiliar de cobranca",
+        "mode": "Presencial"
+      },
+      {
+        "id": "agf3af035850f39",
+        "source": "Agência Sertão",
+        "title": "Supervisor (a) Vendas",
+        "company": "NEO TEMPUS Soluções Inteligentes de RH",
+        "date": "2026-12-08",
+        "group": "Comércio",
+        "url": "https://agenciasertao.com/empregos/vaga/supervisor-a-vendas-ariquemes-ro-ariquemes-ro-n4no2upp377txeajmcpa/",
+        "contract": "Não informado",
+        "key": "neo tempus|supervisor de vendas",
+        "mode": "Presencial"
+      },
+      {
+        "id": "agebd43bdf02efa",
+        "source": "Agência Sertão",
+        "title": "Assistente de Instalação",
+        "company": "WORLDNET SERVICOS DE TELECOMUNICACOES LTDA",
+        "date": "2026-12-08",
+        "group": "Tecnologia",
+        "url": "https://agenciasertao.com/empregos/vaga/assistente-de-instalacao-ariquemes-ro-b6sybopnlbvfnigfwbfa/",
+        "contract": "Efetivo ou CLT",
+        "key": "worldnet servicos de telecomunicacoes|assistente de instalacao",
+        "mode": "Presencial"
+      },
+      {
+        "id": "ag7dbea212b8588",
+        "source": "Agência Sertão",
+        "title": "Crediarista",
+        "company": "Novalar Eletrodomesticos",
+        "date": "2026-12-03",
+        "group": "Finanças e jurídico",
+        "url": "https://agenciasertao.com/empregos/vaga/crediarista-ariquemes-ro-ariquemes-ro-fi2sdggnczlem3n2jkyq/",
+        "contract": "Efetivo ou CLT",
+        "key": "novalar eletrodomesticos|crediarista",
+        "mode": "Presencial"
+      },
+      {
+        "id": "agdff91ae3d9fdc",
+        "source": "Agência Sertão",
+        "title": "Norte Ambiental - Assistente Administrativo (PcD)",
+        "company": "Grupo Bringel",
+        "date": "2026-12-02",
+        "group": "Administrativo",
+        "url": "https://agenciasertao.com/empregos/vaga/norte-ambiental-assistente-administrativo-pcd-ariquemes-ro-ariquemes-ro-ctnjliqotsl7jkckcfsq/",
+        "contract": "Efetivo ou CLT",
+        "key": "grupo bringel|assistente administrativo pcd",
+        "mode": "Presencial"
+      },
+      {
+        "id": "ag802be38fb8763",
+        "source": "Agência Sertão",
+        "title": "Conferente (Fábrica)",
+        "company": "Novalar Eletrodomesticos",
+        "date": "2026-11-23",
+        "group": "Estoque",
+        "url": "https://agenciasertao.com/empregos/vaga/conferente-fabrica-ariquemes-ro-ariquemes-ro-pawlj6ka6tixkgdx5tuq/",
+        "contract": "Efetivo ou CLT",
+        "key": "novalar eletrodomesticos|conferente fabrica",
+        "mode": "Presencial"
+      },
+      {
+        "id": "aga96824f4369d7",
+        "source": "Agência Sertão",
+        "title": "Assistente Contábil",
+        "company": "Novalar Eletrodomesticos",
+        "date": "2026-11-16",
+        "group": "Finanças e jurídico",
+        "url": "https://agenciasertao.com/empregos/vaga/assistente-contabil-ariquemes-ro-ariquemes-ro-7gloo5fbugciaswp6ppq/",
+        "contract": "Efetivo ou CLT",
+        "key": "novalar eletrodomesticos|assistente contabil",
+        "mode": "Presencial"
+      },
+      {
+        "id": "ag89da2c61fd405",
+        "source": "Agência Sertão",
+        "title": "Assistente Fiscal",
+        "company": "Novalar Eletrodomesticos",
+        "date": "2026-11-15",
+        "group": "Finanças e jurídico",
+        "url": "https://agenciasertao.com/empregos/vaga/assistente-fiscal-ariquemes-ro-ariquemes-ro-fhrye5qfb4txxtooxb2q/",
+        "contract": "Efetivo ou CLT",
+        "key": "novalar eletrodomesticos|assistente fiscal",
+        "mode": "Presencial"
+      },
+      {
+        "id": "agee6a6e721d080",
+        "source": "Agência Sertão",
+        "title": "Vaga Temporária / Agentes de Passagens Ariquemes",
+        "company": "EUCATUR-EMPRESA UNIAO CASCAVEL DE TRANSPORTES E TURISMO LTDA",
+        "date": "2026-11-13",
+        "group": "Atendimento",
+        "url": "https://agenciasertao.com/empregos/vaga/vaga-temporaria-agentes-de-passagens-ariquemes-ariquemes-ro-rlwemm5yrujkxagefjmq/",
+        "contract": "Temporário",
+        "key": "eucatur empresa uniao cascavel de transportes e turismo|vaga temporaria agentes de passagens",
+        "mode": "Presencial"
+      },
+      {
+        "id": "agf914372ee983a",
+        "source": "Agência Sertão",
+        "title": "Jovem Aprendiz",
+        "company": "DINAMICA EQUIPAMENTOS DE CONSTRUCAO E REPRESENTACAO LTDA",
+        "date": "2026-11-11",
+        "group": "Aprendiz e estágio",
+        "url": "https://agenciasertao.com/empregos/vaga/jovem-aprendiz-ariquemes-ro-hkoxl3r62akg4msz5puq/",
+        "contract": "Aprendiz",
+        "key": "dinamica equipamentos de construcao e representacao|jovem aprendiz",
+        "mode": "Presencial"
+      },
+      {
+        "id": "ag5c6ce8ffd8bca",
+        "source": "Agência Sertão",
+        "title": "Contrata - Se Assistente Adm Contabil/Fiscal",
+        "company": "DINAMICA EQUIPAMENTOS DE CONSTRUCAO E REPRESENTACAO LTDA",
+        "date": "2026-11-11",
+        "group": "Finanças e jurídico",
+        "url": "https://agenciasertao.com/empregos/vaga/contrata-se-assistente-adm-contabil-fiscal-ariquemes-ro-zwcn6wjmc3pr7adplhoq/",
+        "contract": "Efetivo ou CLT",
+        "key": "dinamica equipamentos de construcao e representacao|assistente administrativo contabil fiscal",
+        "mode": "Presencial"
+      },
+      {
+        "id": "agcc1fc1ef944a8",
+        "source": "Agência Sertão",
+        "title": "Supervisor Comercial",
+        "company": "WORLDNET SERVICOS DE TELECOMUNICACOES LTDA",
+        "date": "2026-11-08",
+        "group": "Comércio",
+        "url": "https://agenciasertao.com/empregos/vaga/supervisor-comercial-ariquemes-ro-4egk7dv6mhtkpnmrudqa/",
+        "contract": "Efetivo ou CLT",
+        "key": "worldnet servicos de telecomunicacoes|supervisor comercial",
+        "mode": "Presencial"
+      },
+      {
+        "id": "ag5f9a224134882",
+        "source": "Agência Sertão",
+        "title": "Auxiliar de Serviços Gerais - Rondobras Loja 15 Ariquemes Canaã",
+        "company": "Fortbras",
+        "date": "2026-11-04",
+        "group": "Comércio",
+        "url": "https://agenciasertao.com/empregos/vaga/auxiliar-de-servicos-gerais-rondobras-loja-15-ariquemes-canaa-ariquemes-ro-on2d23jqgjdsn4eezlsa/",
+        "contract": "Efetivo ou CLT",
+        "key": "fortbras|auxiliar de servicos gerais rondobras loja 15 canaa",
+        "mode": "Presencial"
+      },
+      {
+        "id": "ag4b34a8b1c78b3",
+        "source": "Agência Sertão",
+        "title": "Atendente de Farmácia",
+        "company": "RD Saúde - Farmácias",
+        "date": "2026-11-03",
+        "group": "Saúde",
+        "url": "https://agenciasertao.com/empregos/vaga/atendente-de-farmacia-ariquemes-ariquemes-ro-r6awkobicz5q25esjzxa/",
+        "contract": "Efetivo ou CLT",
+        "key": "rd saude farmacias|atendente de farmacia",
+        "mode": "Presencial"
+      },
+      {
+        "id": "ag7e265f0fadf8f",
+        "source": "Agência Sertão",
+        "title": "Farmacêutico(a)",
+        "company": "RD Saúde - Farmácias",
+        "date": "2026-11-03",
+        "group": "Saúde",
+        "url": "https://agenciasertao.com/empregos/vaga/farmaceutico-a-ariquemes-ariquemes-ro-pi4ilh57qucmpivgs6ra/",
+        "contract": "Efetivo ou CLT",
+        "key": "rd saude farmacias|farmaceutico a",
+        "mode": "Presencial"
+      }
+    ]
+  },
+  "contratado": {
+    "checked": "2026-12-17",
+    "items": [
+      {
+        "id": "akf47d082fa250c",
+        "source": "ContratadoAKI",
+        "title": "Consultor de Venda",
+        "company": "Martins Comercio de Cosméticos",
+        "date": "2026-12-16",
+        "group": "Comércio",
+        "url": "https://contratadoaki.com.br/ro/ariquemes/consultor-de-venda-martins-comercio-de-cosmeticos-ariquemes-ro/",
+        "contract": "Efetivo ou CLT",
+        "key": "martins comercio de cosmeticos|consultor de venda",
+        "salary": "R$ 1.621,00 a R$ 2.000,00"
+      },
+      {
+        "id": "ak035712567b8d4",
+        "source": "ContratadoAKI",
+        "title": "Supervisor de Serviços",
+        "company": "Novalar Eletrodomesticos",
+        "date": "2026-12-16",
+        "group": "Outras áreas",
+        "url": "https://contratadoaki.com.br/ro/ariquemes/supervisor-de-servicos-novalar-eletrodomesticos-ariquemes-ro/",
+        "contract": "Efetivo ou CLT",
+        "key": "novalar eletrodomesticos|supervisor de servicos",
+        "salary": "R$ 2.247,37 a R$ 4.500,00"
+      },
+      {
+        "id": "ak36a3759642618",
+        "source": "ContratadoAKI",
+        "title": "Terapeuta Ocupacional",
+        "company": "Unimed Centro Rondônia",
+        "date": "2026-12-09",
+        "group": "Saúde",
+        "url": "https://contratadoaki.com.br/ro/ariquemes/terapeuta-ocupacional-unimed-centro-rondonia-ariquemes-ro/",
+        "contract": "Efetivo ou CLT",
+        "key": "unimed centro rondonia|terapeuta ocupacional",
+        "salary": "R$ 2.413,37 a R$ 5.000,00"
+      },
+      {
+        "id": "ak914671df9e79a",
+        "source": "ContratadoAKI",
+        "title": "Assistente de Marketing",
+        "company": "Novalar Eletrodomesticos",
+        "date": "2026-12-09",
+        "group": "Comunicação",
+        "url": "https://contratadoaki.com.br/ro/ariquemes/assistente-de-marketing-novalar-eletrodomesticos-ariquemes-ro/",
+        "contract": "Efetivo ou CLT",
+        "key": "novalar eletrodomesticos|assistente de marketing",
+        "salary": "R$ 1.942,79 a R$ 4.038,00"
+      },
+      {
+        "id": "ak3735a5c75bffc",
+        "source": "ContratadoAKI",
+        "title": "Advogado",
+        "company": "Loit Contabilidade Societária e Tributária",
+        "date": "2026-12-09",
+        "group": "Finanças e jurídico",
+        "url": "https://contratadoaki.com.br/ro/ariquemes/advogado-loit-contabilidade-societaria-e-tributaria-ariquemes-ro/",
+        "contract": "Efetivo ou CLT",
+        "key": "loit contabilidade societaria e tributaria|advogado",
+        "salary": "R$ 2.613,50 a R$ 6.805,06"
+      },
+      {
+        "id": "ak7524e004f9015",
+        "source": "ContratadoAKI",
+        "title": "Assistente de Instalação",
+        "company": "Worldnet Serviços de Telecomunicações",
+        "date": "2026-12-09",
+        "group": "Tecnologia",
+        "url": "https://contratadoaki.com.br/ro/ariquemes/assistente-de-instalacao-worldnet-servicos-de-telecomunicacoes-ariquemes-ro/",
+        "contract": "Efetivo ou CLT",
+        "key": "worldnet servicos de telecomunicacoes|assistente de instalacao",
+        "salary": "R$ 1.758,12 a R$ 2.500,00"
+      },
+      {
+        "id": "ak7b34deee3c377",
+        "source": "ContratadoAKI",
+        "title": "Supervisor de Vendas",
+        "company": "Neo Tempus",
+        "date": "2026-12-09",
+        "group": "Comércio",
+        "url": "https://contratadoaki.com.br/ro/ariquemes/supervisor-de-vendas-neo-tempus-ariquemes-ro/",
+        "contract": "Efetivo ou CLT",
+        "key": "neo tempus|supervisor de vendas",
+        "salary": "R$ 2.200,00 a R$ 4.500,00"
+      },
+      {
+        "id": "akf8ad792bd5460",
+        "source": "ContratadoAKI",
+        "title": "Passeador de Cães",
+        "company": "Petme",
+        "date": "2026-12-07",
+        "group": "Serviços",
+        "url": "https://contratadoaki.com.br/ro/ariquemes/passeador-de-caes-petme-ariquemes-ro/",
+        "contract": "Freelance",
+        "key": "petme|passeador de caes"
+      },
+      {
+        "id": "akbb131a4a84f4c",
+        "source": "ContratadoAKI",
+        "title": "Consultor de Vendas",
+        "company": "Novalar Eletrodomésticos",
+        "date": "2026-12-06",
+        "group": "Comércio",
+        "url": "https://contratadoaki.com.br/ro/ariquemes/consultor-de-vendas-novalar-eletrodomesticos-ariquemes-ro/",
+        "contract": "Efetivo ou CLT",
+        "key": "novalar eletrodomesticos|consultor de vendas",
+        "salary": "R$ 1.621,00 a R$ 2.000,00"
+      },
+      {
+        "id": "ak11d12d09459fd",
+        "source": "ContratadoAKI",
+        "title": "Senior Business Analyst",
+        "company": "Santander",
+        "date": "2026-12-06",
+        "group": "Outras áreas",
+        "url": "https://contratadoaki.com.br/ro/ariquemes/senior-business-analyst-santander-ariquemes-ro/",
+        "contract": "Efetivo ou CLT",
+        "key": "santander|senior business analyst",
+        "salary": "R$ 2.906,00 a R$ 6.000,00"
+      },
+      {
+        "id": "ak750fa56e5a569",
+        "source": "ContratadoAKI",
+        "title": "Supervisor de Agência",
+        "company": "Provider Soluções Tecnológicas",
+        "date": "2026-12-06",
+        "group": "Outras áreas",
+        "url": "https://contratadoaki.com.br/ro/ariquemes/supervisor-de-agencia-provider-solucoes-tecnologicas-ariquemes-ro/",
+        "contract": "Efetivo ou CLT",
+        "key": "provider solucoes tecnologicas|supervisor de agencia",
+        "salary": "R$ 2.247,37 a R$ 4.500,00"
+      },
+      {
+        "id": "ak7de1b5144e71c",
+        "source": "ContratadoAKI",
+        "title": "Atendente de Loja",
+        "company": "Gazin",
+        "date": "2026-12-06",
+        "group": "Atendimento",
+        "url": "https://contratadoaki.com.br/ro/ariquemes/atendente-de-loja-gazin-ariquemes-ro/",
+        "contract": "Efetivo ou CLT",
+        "key": "gazin|atendente de loja",
+        "salary": "R$ 1.621,00 a R$ 2.000,00"
+      },
+      {
+        "id": "ak6229c052dd4fd",
+        "source": "ContratadoAKI",
+        "title": "Técnico de Distribuição I",
+        "company": "Energisa",
+        "date": "2026-12-06",
+        "group": "Operações e manutenção",
+        "url": "https://contratadoaki.com.br/ro/ariquemes/tecnico-de-distribuicao-i-energisa-ariquemes-ro/",
+        "contract": "Efetivo ou CLT",
+        "key": "energisa|tecnico de distribuicao i",
+        "salary": "R$ 2.000,00 a R$ 3.150,00"
+      },
+      {
+        "id": "ak98f0dda33dddb",
+        "source": "ContratadoAKI",
+        "title": "Criador de Conteúdo e Consultor de Beleza",
+        "company": "Trapi",
+        "date": "2026-12-06",
+        "group": "Comunicação",
+        "url": "https://contratadoaki.com.br/ro/ariquemes/criador-de-conteudo-e-consultor-de-beleza-trapi-ariquemes-ro/",
+        "contract": "Efetivo ou CLT",
+        "key": "trapi|criador de conteudo e consultor de beleza",
+        "salary": "R$ 1.621,00 a R$ 1.940,00"
+      },
+      {
+        "id": "ak924c4d18a3cb8",
+        "source": "ContratadoAKI",
+        "title": "Vendedor I",
+        "company": "Solar Coca-Cola",
+        "date": "2026-12-06",
+        "group": "Comércio",
+        "url": "https://contratadoaki.com.br/ro/ariquemes/vendedor-i-solar-coca-cola-ariquemes-ro/",
+        "contract": "Efetivo ou CLT",
+        "key": "solar coca cola|vendedor i",
+        "salary": "R$ 1.621,00 a R$ 2.000,00"
+      },
+      {
+        "id": "ak36bc852a52b6b",
+        "source": "ContratadoAKI",
+        "title": "Vendedor",
+        "company": "Oke Solução em Gestão e Pessoas",
+        "date": "2026-12-04",
+        "group": "Comércio",
+        "url": "https://contratadoaki.com.br/ro/ariquemes/vendedor-oke-solucao-em-gestao-e-pessoas-ariquemes-ro/",
+        "contract": "Efetivo ou CLT",
+        "key": "oke solucao em gestao e pessoas|vendedor"
+      },
+      {
+        "id": "akdeec614d1bdec",
+        "source": "ContratadoAKI",
+        "title": "Tutor Facilitador de Terapia Ocupacional",
+        "company": "Vitru Educação",
+        "date": "2026-12-04",
+        "group": "Educação",
+        "url": "https://contratadoaki.com.br/ro/ariquemes/tutor-facilitador-de-terapia-ocupacional-vitru-educacao-ariquemes-ro/",
+        "contract": "Efetivo ou CLT",
+        "key": "vitru educacao|tutor facilitador de terapia ocupacional",
+        "salary": "R$ 1.800,00 a R$ 2.646,00"
+      },
+      {
+        "id": "akf40795b49af23",
+        "source": "ContratadoAKI",
+        "title": "Vendedor",
+        "company": "Okê Consultoria Solução em Gestão de Pessoas",
+        "date": "2026-12-04",
+        "group": "Comércio",
+        "url": "https://contratadoaki.com.br/ro/ariquemes/vendedor-oke-consultoria-solucao-em-gestao-de-pessoas-ariquemes-ro/",
+        "contract": "Efetivo ou CLT",
+        "key": "oke rh|vendedor",
+        "salary": "R$ 1.952,00 a R$ 1.952,00"
+      },
+      {
+        "id": "ak2121cf4968a4f",
+        "source": "ContratadoAKI",
+        "title": "Executivo(a) de Negócios (Originação de Grãos)",
+        "company": "Cargill",
+        "date": "2026-12-03",
+        "group": "Comércio",
+        "url": "https://contratadoaki.com.br/ro/ariquemes/executivoa-de-negocios-originacao-de-graos-cargill-ariquemes-ro/",
+        "contract": "Efetivo ou CLT",
+        "key": "cargill|executivo a de negocios originacao de graos",
+        "salary": "R$ 1.926,00 a R$ 3.026,91"
+      },
+      {
+        "id": "ak83d1ca17ba134",
+        "source": "ContratadoAKI",
+        "title": "Assistente Administrativo PCD",
+        "company": "Grupo Bringel",
+        "date": "2026-12-03",
+        "group": "Administrativo",
+        "url": "https://contratadoaki.com.br/ro/ariquemes/assistente-administrativo-pcd-grupo-bringel-ariquemes-ro/",
+        "contract": "Efetivo ou CLT",
+        "key": "grupo bringel|assistente administrativo pcd",
+        "salary": "R$ 1.518,00 a R$ 2.261,98"
+      },
+      {
+        "id": "ak4756366f3db27",
+        "source": "ContratadoAKI",
+        "title": "Auxiliar de Serviços Gerais",
+        "company": "Nissey Participacoes",
+        "date": "2026-12-03",
+        "group": "Serviços",
+        "url": "https://contratadoaki.com.br/ro/ariquemes/auxiliar-de-servicos-gerais-nissey-participacoes-ariquemes-ro/",
+        "contract": "Efetivo ou CLT",
+        "key": "nissey participacoes|auxiliar de servicos gerais",
+        "salary": "R$ 1.621,00 a R$ 1.837,40"
+      },
+      {
+        "id": "ak7188f8baeb3ae",
+        "source": "ContratadoAKI",
+        "title": "Desenvolvedor de Software",
+        "company": "Edumidia",
+        "date": "2026-12-02",
+        "group": "Tecnologia",
+        "url": "https://contratadoaki.com.br/ro/ariquemes/desenvolvedor-de-software-edumidia-ariquemes-ro/",
+        "contract": "Efetivo ou CLT",
+        "key": "edumidia|desenvolvedor de software",
+        "salary": "R$ 2.500,00 a R$ 7.765,00"
+      },
+      {
+        "id": "akc05ed535ee175",
+        "source": "ContratadoAKI",
+        "title": "Gerente de Filial",
+        "company": "Kothe",
+        "date": "2026-12-02",
+        "group": "Comércio",
+        "url": "https://contratadoaki.com.br/ro/ariquemes/gerente-de-filial-kothe-ariquemes-ro/",
+        "contract": "Efetivo ou CLT",
+        "key": "kothe|gerente de filial",
+        "salary": "R$ 2.500,00 a R$ 6.522,00"
+      },
+      {
+        "id": "ak3ea4391f9f4f4",
+        "source": "ContratadoAKI",
+        "title": "Assistente Administrativo de Serviços",
+        "company": "Dinamica Equipamentos de Construção e Representação",
+        "date": "2026-12-02",
+        "group": "Administrativo",
+        "url": "https://contratadoaki.com.br/ro/ariquemes/assistente-administrativo-de-servicos-dinamica-equipamentos-de-construcao-e-representacao-ariquemes-ro/",
+        "contract": "Efetivo ou CLT",
+        "key": "dinamica equipamentos de construcao e representacao|assistente administrativo de servicos",
+        "salary": "R$ 1.518,00 a R$ 2.261,98"
+      },
+      {
+        "id": "ak07ddc2690f914",
+        "source": "ContratadoAKI",
+        "title": "Consultor de Veículos Novos",
+        "company": "Sabenauto",
+        "date": "2026-11-28",
+        "group": "Comércio",
+        "url": "https://contratadoaki.com.br/ro/ariquemes/consultor-de-veiculos-novos-sabenauto-ariquemes-ro/",
+        "contract": "Efetivo ou CLT",
+        "key": "sabenauto|consultor de veiculos novos",
+        "salary": "R$ 1.621,00 a R$ 2.000,00"
+      },
+      {
+        "id": "ak9b2a145054e03",
+        "source": "ContratadoAKI",
+        "title": "Camareira",
+        "company": "Mind Consultoria de Gente e Gestão",
+        "date": "2026-11-28",
+        "group": "Serviços",
+        "url": "https://contratadoaki.com.br/ro/ariquemes/camareira-mind-consultoria-de-gente-e-gestao-ariquemes-ro/",
+        "contract": "Efetivo ou CLT",
+        "key": "mind consultoria de gente e gestao|camareira",
+        "salary": "R$ 1.641,00 a R$ 2.010,00"
+      },
+      {
+        "id": "akbcc609c003641",
+        "source": "ContratadoAKI",
+        "title": "Consultor de Vendas",
+        "company": "Valorize",
+        "date": "2026-11-28",
+        "group": "Comércio",
+        "url": "https://contratadoaki.com.br/ro/ariquemes/consultor-de-vendas-valorize-ariquemes-ro/",
+        "contract": "Efetivo ou CLT",
+        "key": "valorize|consultor de vendas",
+        "salary": "R$ 1.621,00 a R$ 2.000,00"
+      },
+      {
+        "id": "ak2132a3363410c",
+        "source": "ContratadoAKI",
+        "title": "Vendedor Externo",
+        "company": "Cielo",
+        "date": "2026-11-26",
+        "group": "Comércio",
+        "url": "https://contratadoaki.com.br/ro/ariquemes/vendedor-externo-cielo-ariquemes-ro/",
+        "contract": "Efetivo ou CLT",
+        "key": "cielo|vendedor externo",
+        "salary": "R$ 1.909,06 a R$ 2.359,00"
+      },
+      {
+        "id": "ak32f25d71d6af5",
+        "source": "ContratadoAKI",
+        "title": "Aprendiz Administrativo",
+        "company": "Trans Kothe Transportes Rodoviários",
+        "date": "2026-11-26",
+        "group": "Aprendiz e estágio",
+        "url": "https://contratadoaki.com.br/ro/ariquemes/aprendiz-administrativo-trans-kothe-transportes-rodoviarios-ariquemes-ro/",
+        "contract": "Aprendiz",
+        "key": "trans kothe transportes rodoviarios|aprendiz administrativo"
+      }
+    ]
+  },
+  "sine": {
+    "checked": "2026-12-17",
+    "items": [
+      {
+        "id": "ro69651919d44ee8",
+        "source": "Emprego Certo",
+        "title": "Vendedor Ariquemes",
+        "company": "Empresa confidencial",
+        "date": "2026-12-16",
+        "group": "Comércio",
+        "url": "https://rondoniasocial.ro.gov.br/empregocerto/vagas/1f04e222-2747-40fe-8a9c-62e4b478536f",
+        "contract": "Tempo integral",
+        "key": "ro69651919d44ee8",
+        "openings": 1,
+        "until": "2026-12-30",
+        "education": "Médio Completo",
+        "experience": "mínimo de 1 ano",
+        "mode": "Presencial"
+      },
+      {
+        "id": "ro0e6c5f47b50554",
+        "source": "Emprego Certo",
+        "title": "Consultor de Vendas - Ariquemes/RO",
+        "company": "Empresa confidencial",
+        "date": "2026-12-14",
+        "group": "Comércio",
+        "url": "https://rondoniasocial.ro.gov.br/empregocerto/vagas/a599491a-38ac-4b1f-98c6-ec179aa3ddf2",
+        "contract": "Tempo integral",
+        "key": "ro0e6c5f47b50554",
+        "openings": 10,
+        "until": "2027-02-12",
+        "education": "Médio Completo",
+        "mode": "Presencial",
+        "experience": "Sem experiência exigida"
+      },
+      {
+        "id": "ro0cb0c50f01fb0a",
+        "source": "Emprego Certo",
+        "title": "PADEIRO",
+        "company": "Empresa confidencial",
+        "date": "2026-12-14",
+        "group": "Alimentação",
+        "url": "https://rondoniasocial.ro.gov.br/empregocerto/vagas/409c9fa0-59b8-42aa-86df-99c56d4e01d0",
+        "contract": "Tempo integral",
+        "key": "ro0cb0c50f01fb0a",
+        "salary": "R$ 2.300,00",
+        "openings": 3,
+        "until": "2027-02-09",
+        "mode": "Presencial",
+        "experience": "Sem experiência exigida"
+      },
+      {
+        "id": "roba724b781a4ba2",
+        "source": "Emprego Certo",
+        "title": "OPERADOR (A) DE CAIXA",
+        "company": "Empresa confidencial",
+        "date": "2026-12-14",
+        "group": "Atendimento",
+        "url": "https://rondoniasocial.ro.gov.br/empregocerto/vagas/6f71bdac-6bb2-4a62-a32f-fec23f28876e",
+        "contract": "Tempo integral",
+        "key": "roba724b781a4ba2",
+        "salary": "R$ 2.300,00",
+        "openings": 5,
+        "until": "2027-02-07",
+        "mode": "Presencial",
+        "experience": "Sem experiência exigida"
+      },
+      {
+        "id": "ro11126aba70d7d2",
+        "source": "Emprego Certo",
+        "title": "REPOSITOR (A) DE MERCADORIAS",
+        "company": "Empresa confidencial",
+        "date": "2026-12-14",
+        "group": "Estoque",
+        "url": "https://rondoniasocial.ro.gov.br/empregocerto/vagas/28fce5fc-9459-4d62-a5ae-c7c291bdc80e",
+        "contract": "Tempo integral",
+        "key": "ro11126aba70d7d2",
+        "salary": "R$ 2.300,00",
+        "openings": 5,
+        "until": "2027-02-08",
+        "mode": "Presencial",
+        "experience": "Sem experiência exigida"
+      },
+      {
+        "id": "rof0c0ebdde6db81",
+        "source": "Emprego Certo",
+        "title": "ZELADOR (A)",
+        "company": "Empresa confidencial",
+        "date": "2026-12-14",
+        "group": "Serviços",
+        "url": "https://rondoniasocial.ro.gov.br/empregocerto/vagas/6b9a2b6e-6288-4d13-831b-2502396946bd",
+        "contract": "Tempo integral",
+        "key": "rof0c0ebdde6db81",
+        "salary": "R$ 2.300,00",
+        "openings": 2,
+        "until": "2027-02-08",
+        "mode": "Presencial",
+        "experience": "Sem experiência exigida"
+      },
+      {
+        "id": "rod9014a62f5fe86",
+        "source": "Emprego Certo",
+        "title": "Supervisora de Loja",
+        "company": "Empresa confidencial",
+        "date": "2026-12-14",
+        "group": "Comércio",
+        "url": "https://rondoniasocial.ro.gov.br/empregocerto/vagas/686618b4-1d57-46dc-b6bf-09d3ad263fc7",
+        "contract": "Tempo integral",
+        "key": "rod9014a62f5fe86",
+        "salary": "R$ 2.300,00",
+        "openings": 1,
+        "until": "2027-02-10",
+        "education": "Médio Completo",
+        "experience": "mínimo de 1 ano",
+        "mode": "Presencial"
+      },
+      {
+        "id": "roe45338365cf065",
+        "source": "Emprego Certo",
+        "title": "agente de portaria",
+        "company": "Empresa confidencial",
+        "date": "2026-12-14",
+        "group": "Serviços",
+        "url": "https://rondoniasocial.ro.gov.br/empregocerto/vagas/eea04a57-1e24-4b74-be12-12e07bfb1d0b",
+        "contract": "Tempo integral",
+        "key": "roe45338365cf065",
+        "openings": 4,
+        "until": "2027-02-08",
+        "education": "Fundamental Completo",
+        "experience": "mínimo de 6 meses",
+        "mode": "Presencial"
+      },
+      {
+        "id": "ro53350e1640c9b3",
+        "source": "Emprego Certo",
+        "title": "serviços gerais",
+        "company": "Empresa confidencial",
+        "date": "2026-12-14",
+        "group": "Serviços",
+        "url": "https://rondoniasocial.ro.gov.br/empregocerto/vagas/82541923-7cba-470b-9e16-e14e45f2b954",
+        "contract": "Tempo integral",
+        "key": "ro53350e1640c9b3",
+        "openings": 4,
+        "until": "2027-02-08",
+        "education": "Fundamental Completo",
+        "experience": "mínimo de 6 meses",
+        "mode": "Presencial"
+      },
+      {
+        "id": "ro8a7974b01ed64f",
+        "source": "Emprego Certo",
+        "title": "Auxiliar de Manutenção",
+        "company": "Empresa confidencial",
+        "date": "2026-12-14",
+        "group": "Operações e manutenção",
+        "url": "https://rondoniasocial.ro.gov.br/empregocerto/vagas/fd204910-e95e-4bd3-8d6e-9535dd424172",
+        "contract": "Tempo integral",
+        "key": "ro8a7974b01ed64f",
+        "salary": "R$ 1.669,89",
+        "openings": 1,
+        "until": "2027-01-07",
+        "mode": "Presencial",
+        "experience": "Sem experiência exigida"
+      },
+      {
+        "id": "ro14340a35e30d14",
+        "source": "Emprego Certo",
+        "title": "Repositor de mercadorias",
+        "company": "Empresa confidencial",
+        "date": "2026-12-11",
+        "group": "Estoque",
+        "url": "https://rondoniasocial.ro.gov.br/empregocerto/vagas/fecc47f4-686e-4960-9602-957105fdea35",
+        "contract": "Tempo integral",
+        "key": "ro14340a35e30d14",
+        "salary": "R$ 1.773,00",
+        "openings": 1,
+        "until": "2027-02-06",
+        "mode": "Presencial",
+        "experience": "Sem experiência exigida"
       }
     ]
   }

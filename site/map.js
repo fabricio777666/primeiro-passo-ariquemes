@@ -1,5 +1,5 @@
-import {icon} from './icons.js';
-import {money} from './model.js?v=2';
+import {icon} from './icons.js?v=3';
+import {money} from './model.js?v=3';
 
 const node = document.getElementById('map'), caption=document.getElementById('mapNote');
 let map, layer, onOpen;
@@ -25,7 +25,8 @@ export function showMap(rows,open) {
   byId.clear();
   for(const row of rows) if(row.pos)byId.set(row.id,row);
   const isHome=rows[0]?.type==='moradia';
-  caption.innerText=isHome?'Referências dos bairros (IBGE, 2022). O preço é o menor aluguel anunciado em cada grupo. Toque para ver os imóveis.':'Pontos aproximados. Toque para ver as empresas. '+(rows.length-byId.size? 'Há empresas sem coordenadas na lista.':'');
+  caption.innerText=(isHome?'Bairros aproximados (IBGE, 2022). Cada grupo mostra o menor aluguel anunciado.':'Pontos aproximados. Toque para ver as empresas.')+
+    (rows.length>byId.size?' Alguns resultados só aparecem na lista por falta de coordenadas.':'');
   if(byId.size)map.fitBounds([...byId.values()].map(r=>r.pos),{padding:[50,43],maxZoom:15,animate:false});
   markers();
 }
