@@ -1,6 +1,11 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {amount, compare, fresh, route, catalogue, norm} from '../site/model.js';
+import {amount, compare, fresh, route, catalogue, norm, listHash, listIds} from '../site/model.js';
+test('a lista compartilhada leva apenas identificadores únicos do guia',()=>{
+  const hash=listHash(['m-ap0027','e2','v24','e2','','?renda=90','<b>','a'.repeat(50)]);
+  assert.equal(hash,'#lista?ids=m-ap0027,e2,v24');
+  assert.deepEqual([...listIds(new URLSearchParams(hash.split('?')[1]).get('ids').split(','))],['m-ap0027','e2','v24']);
+});
 test('encargos anuais são rateados apenas uma vez',()=>{
   assert.equal(amount({price:700,tax:10,condo:20,annual:120}),740);
 });

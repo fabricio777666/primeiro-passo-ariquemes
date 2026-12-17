@@ -12,6 +12,7 @@ Projeto independente para quem está começando a trabalhar ou vai dividir uma c
 2. Confira disponibilidade, fotos, preço sem desconto e contato no anúncio original. Os desenhos são ilustrativos. Marcadores de moradia representam regiões aproximadas dos bairros.
 3. Abra **Simular custos** e compare duas duplas com uma casa para quatro. O link compartilhado inclui os imóveis, o número de pessoas e os gastos coletivos. Renda e transporte individual ficam de fora. Se um imóvel sair da seleção, a simulação pede que você confira a substituição.
 4. **Vagas** reúne anúncios externos. **Empresas** é um diretório de contatos comerciais. A presença de uma empresa no diretório não significa que ela esteja contratando.
+5. Toque no coração para salvar opções. Em **Salvos**, filtre a seleção e escolha **Compartilhar lista**. O link contém só os códigos dos itens selecionados. Quem recebe pode abrir as fichas e guardar os próprios favoritos, sem cadastro. Os dados acompanham o catálogo, e um aviso aparece quando uma opção sai do guia.
 
 ## Executar localmente
 

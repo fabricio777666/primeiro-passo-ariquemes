@@ -1,5 +1,5 @@
 import {icon} from './icons.js';
-import {money} from './model.js';
+import {money} from './model.js?v=2';
 
 const node = document.getElementById('map'), caption=document.getElementById('mapNote');
 let map, layer, onOpen;

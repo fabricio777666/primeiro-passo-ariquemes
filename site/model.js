@@ -5,6 +5,10 @@ export const money = n => n.toLocaleString('pt-BR',{style:'currency',currency:'B
 export const dateBR = s => s?.split('-').reverse().join('/') || 'sem leitura';
 export const localDate = () => new Date(Date.now()-14400000).toISOString().slice(0,10);
 export const fresh = (s,days,today=localDate()) => Boolean(s) && (Date.parse(today)-Date.parse(s))/86400000 <= days;
+export function listIds(ids) {
+  return new Set(ids.filter(id=>/^[a-z0-9-]{1,40}$/.test(id)).slice(0,100));
+}
+export const listHash = ids => '#lista?ids='+[...listIds([...ids])].join(',');
 export function catalogue(feed,manual,companies,zones,today=localDate()) {
   const homes=[];
   const links=new Set();

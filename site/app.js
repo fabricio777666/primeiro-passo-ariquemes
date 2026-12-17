@@ -1,5 +1,5 @@
 import {icon,facade} from './icons.js';
-import {catalogue,norm,amount,money,dateBR,fresh,compare,route} from './model.js';
+import {catalogue,norm,amount,money,dateBR,fresh,compare,route,listIds,listHash} from './model.js?v=2';
 import {showMap,focusMarker} from './map.js';
 
 const $=id=>document.getElementById(id);
@@ -8,7 +8,8 @@ const tabs={
   moradia:{title:'Encontre seu lugar <br>em Ariquemes.',intro:'Compare aluguéis, descubra vagas e veja o que fica perto do trabalho.',heading:'Imóveis para alugar',term:'Busque por bairro ou rua'},
   vagas:{title:'Trabalho em <br>Ariquemes.',intro:'Veja as oportunidades anunciadas e confira os requisitos na página de cada vaga.',heading:'Vagas anunciadas',term:'Busque por cargo ou empresa'},
   empresas:{title:'Quem trabalha <br>perto de você?',intro:'Encontre empresas de informática, games e eletrônicos em Ariquemes. Consulte cada uma sobre contratações.',heading:'Empresas da cidade',term:'Busque por empresa ou rua'},
-  salvos:{title:'Suas escolhas <br>em um só lugar.',intro:'Os favoritos ficam neste navegador. Você pode compartilhar o link de cada opção.',heading:'Seus favoritos',term:'Buscar nos favoritos'}
+  salvos:{title:'Suas escolhas <br>em um só lugar.',intro:'Os favoritos ficam neste navegador. Filtre as opções e compartilhe a lista com seus amigos.',heading:'Seus favoritos',term:'Buscar nos favoritos'},
+  lista:{title:'Uma lista <br>para você.',intro:'Veja a seleção compartilhada. Toque no coração para guardar o que gostar nos seus favoritos.',heading:'Lista compartilhada',term:'Buscar na lista'}
 };
 const types={moradia:'Moradia',vagas:'Vagas',empresas:'Empresas'};
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -29,7 +30,7 @@ const mlink=x=>'https://www.google.com/maps/search/?api=1&query='+encodeURICompo
 const dbKey='primeiro-passo:ariquemes:salvos:v1';
 let db,feed,manual,tab,displayed=[],limit=12,people=1,mapOpen=!small.matches,toastTimer;
 const modal=$('detail'),container=$('content');
-let saved=new Set();
+let saved=new Set(),sharedList=null;
 try{saved=new Set(JSON.parse(localStorage.getItem(dbKey)||'[]'))}catch{}
 for(const el of document.querySelectorAll('[data-icon]'))el.innerHTML=icon(el.dataset.icon);
 
@@ -47,18 +48,21 @@ async function start(){
 }
 function navigate(){
   const [target,id]=location.hash.slice(1).split('?')[0].split('/');
-  const next=Object.hasOwn(tabs,target)?target:'moradia';
-  if(next!==tab){
+  const incoming=target==='lista'?listIds((new URLSearchParams(location.hash.split('?')[1]).get('ids')||'').split(',')):null;
+  const next=incoming?'salvos':Object.hasOwn(tabs,target)?target:'moradia';
+  if(next!==tab||(incoming&&listHash(incoming))!==(sharedList&&listHash(sharedList))){
+    sharedList=incoming;
     tab=next;
     for(const a of document.querySelectorAll('[data-tab]')){
-      if(a.dataset.tab===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+      if(!sharedList&&a.dataset.tab===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
     }
-    $('title').innerHTML=tabs[tab].title;
-    $('intro').textContent=tabs[tab].intro;
-    $('heading').textContent=tabs[tab].heading;
-    document.title=types[tab]?types[tab]+' em Ariquemes • Primeiro Passo':'Salvos • Primeiro Passo';
-    $('term').placeholder=tabs[tab].term;
-    $('term').setAttribute('aria-label',tabs[tab].term);
+    const view=sharedList?tabs.lista:tabs[tab];
+    $('title').innerHTML=view.title;
+    $('intro').textContent=view.intro;
+    $('heading').textContent=view.heading;
+    document.title=(types[tab]?types[tab]+' em Ariquemes':view.heading)+' • Primeiro Passo';
+    $('term').placeholder=view.term;
+    $('term').setAttribute('aria-label',view.term);
     document.body.dataset.page=tab;
     setupFilters();
     filter();
@@ -67,7 +71,7 @@ function navigate(){
   const entry=get(id);
   if(target==='simular')simulate();
   else if(entry)openItem(entry);
-  else if(id&&types[target])show('<h2 id="dTitle">Este link ficou antigo</h2><p>O anúncio saiu da seleção. Confira as opções da lista ou tente a fonte original.</p>');
+  else if(id&&Object.hasOwn(tabs,target))show('<h2 id="dTitle">Este link ficou antigo</h2><p>O anúncio saiu da seleção. Confira as opções da lista ou tente a fonte original.</p>');
   else if(modal.open)modal.close();
 }
 function setupFilters(){
@@ -81,7 +85,7 @@ function setupFilters(){
   $('fieldIcon').innerHTML=icon(home?'users':jobs?'work':'store');
   $('limit').innerHTML=options(home?[['','Aluguel total'],...[600,800,1000,1200,1500,1800,2000,2300,3000].map(n=>[n,'Até '+money(n)])]:
     jobs?[['','Qualquer data'],[7,'Últimos 7 dias'],[15,'Últimos 15 dias'],[30,'Últimos 30 dias']]:
-    places?[['','Todo contato'],['whatsapp','WhatsApp'],['phone','Telefone'],['site','Site da empresa']]:[['','Qualquer ordem'],['new','Últimos salvos']]);
+    places?[['','Todo contato'],['whatsapp','WhatsApp'],['phone','Telefone'],['site','Site da empresa']]:sharedList?[['','Ordem da lista'],['alpha','Ordem alfabética']]:[['','Qualquer ordem'],['new','Últimos salvos']]);
   $('limit').setAttribute('aria-label',home?'Aluguel máximo total':jobs?'Data de publicação':places?'Canal de contato':'Ordem dos favoritos');
   $('priceIcon').innerHTML=icon(home?'wallet':jobs?'clock':places?'external':'sort');
   $('order').innerHTML=options(home?[['main','Destaques'],['low','Menor custo'],['high','Maior custo'],['rooms','Mais quartos']]:
@@ -97,7 +101,7 @@ function filter(){
   const minRooms=people===4?3:people;
   displayed=db.all.filter(x=>{
     if(tab==='salvos'){
-      if(!saved.has(x.id)||(field&&field!==x.type))return false;
+      if(!(sharedList||saved).has(x.id)||(field&&field!==x.type))return false;
     }else if(x.type!==tab)return false;
     if(term&&!norm([x.zone,x.kind,x.street,x.group,x.company,x.title,x.name,x.code,x.source].join(' ')).includes(term))return false;
     if(tab==='moradia')return (!max||x.price<=+max)&&x.rooms>=minRooms;
@@ -108,7 +112,10 @@ function filter(){
   const featured=people===4?['IM1053','CA0937','041/2026']:people===2?['044/2023','CA1316','CA1168']:['AP0039 e AP0038','AP0027','044/2023','IM1053','CA1316'];
   const priority=x=>featured.includes(x.code)?featured.indexOf(x.code):10;
   const alpha=x=>norm(x.name||x.company||x.zone);
-  if(tab==='salvos'&&max==='new'){const ids=[...saved];displayed.sort((x,y)=>ids.indexOf(y.id)-ids.indexOf(x.id))}
+  if(sharedList){
+    const ids=[...sharedList];
+    displayed.sort((x,y)=>max==='alpha'?alpha(x).localeCompare(alpha(y)):ids.indexOf(x.id)-ids.indexOf(y.id));
+  }else if(tab==='salvos'&&max==='new'){const ids=[...saved];displayed.sort((x,y)=>ids.indexOf(y.id)-ids.indexOf(x.id))}
   else if(order==='alpha')displayed.sort((x,y)=>alpha(x).localeCompare(alpha(y)));
   else if(tab==='moradia')displayed.sort((x,y)=>{
     if(order==='high')return amount(y)-amount(x);
@@ -124,7 +131,10 @@ function filter(){
   if(tab==='moradia'&&people>1)hints.push(people===4?'A partir de 3 quartos. Um pode ser compartilhado.':'Pelo menos um quarto por pessoa.');
   if(tab==='vagas')hints.push('Fonte: 123Vagas. Confira os prazos no anúncio.');
   if(tab==='empresas')hints.push('Diretório de contatos. A inclusão não indica vaga aberta.');
-  $('filters').innerHTML=(hints.length?'<span>'+hints.join(' ')+'</span>':'')+
+  if(sharedList&&[...sharedList].some(id=>!get(id)))hints.push('Algumas opções saíram do guia desde o envio.');
+  $('filters').innerHTML=(sharedList?'<a href="#salvos" class="btn border">Meus favoritos</a>':'')+
+    (tab==='salvos'&&displayed.length?btn('list',icon('share')+'Compartilhar lista','btn primary'):'')+
+    (hints.length?'<span>'+hints.join(' ')+'</span>':'')+
     (term||max||$('people').selectedIndex||$('order').selectedIndex?btn('reset','Limpar filtros','plain'):'');
   renderList();
   mapState();
@@ -136,7 +146,7 @@ function mapState(){
   $('mapToggle').disabled=!displayed.some(x=>x.pos);
   $('mapPane').hidden=!visible;
   $('layout').classList.toggle('full',!visible);
-  if(visible)showMap(displayed,id=>openItem(get(id)));
+  if(visible)showMap(displayed,id=>openItem(get(id),true));
   $('more').hidden=visible&&small.matches;
 }
 function heart(id){
@@ -158,9 +168,10 @@ function card(x,index){
 }
 function renderList(){
   if(!displayed.length){
-    const msg=tab==='salvos'&&!saved.size?'Toque no coração de um imóvel, vaga ou empresa para encontrá-lo aqui.':'Limpe os filtros ou tente outro termo. Anúncios antigos saem da lista automaticamente.';
+    const emptySaved=tab==='salvos'&&![...(sharedList||saved)].some(get);
+    const msg=sharedList&&emptySaved?'Esta seleção não tem mais itens disponíveis. Explore os anúncios recentes no guia.':emptySaved?'Toque no coração de um imóvel, vaga ou empresa para encontrá-lo aqui.':'Limpe os filtros ou tente outro termo. Anúncios antigos saem da lista automaticamente.';
     $('list').innerHTML='<div class="empty"><h3>Nenhum resultado por aqui</h3><p>'+msg+'</p>'+
-      (tab==='salvos'&&!saved.size?'<a href="#moradia" class="btn primary">Explorar imóveis</a>':btn('reset','Limpar filtros'))+'</div>';
+      (emptySaved?'<a href="#moradia" class="btn primary">Explorar imóveis</a>':btn('reset','Limpar filtros'))+'</div>';
   }else $('list').innerHTML=displayed.slice(0,limit).map(card).join('');
   $('more').innerHTML=(limit<displayed.length?btn('more','Ver mais resultados'):'')+
     (tab==='vagas'?link('https://rondoniasocial.ro.gov.br/empregocerto/vagas','Portal estadual de vagas','btn border'):'');
@@ -180,7 +191,7 @@ function save(id){
   let ok=true;
   try{localStorage.setItem(dbKey,JSON.stringify([...saved]))}catch{ok=false}
   updateHeart();
-  if(tab==='salvos')filter();
+  if(tab==='salvos'&&!sharedList)filter();
   for(const b of document.querySelectorAll('[data-action=heart]'))if(b.dataset.id===id){
     b.setAttribute('aria-pressed',String(saved.has(id)));
     b.title=saved.has(id)?'Remover dos salvos':'Salvar';b.setAttribute('aria-label',b.title);
@@ -198,9 +209,12 @@ function close(){
   modal.close();
 }
 function shareButton(){return btn('share',icon('share')+'Copiar link')}
-function openItem(x){
+function openItem(x,fromList=false){
   if(!x)return;
-  history.replaceState(null,'','#'+tab+'/'+x.id);
+  if(fromList){
+    const hash=sharedList?listHash(sharedList).replace('#lista?', '#lista/'+x.id+'?'):'#'+tab+'/'+x.id;
+    history.pushState({ppDetail:true},'',hash);
+  }
   const home=x.type==='moradia',job=x.type==='vagas';
   const title=home?x.kind+' • '+x.zone:job?caps(x.title):x.name;
   let html='<span class="tag">'+esc(home?x.source:x.group)+'</span><h2 id="dTitle">'+esc(title)+'</h2>';
@@ -294,13 +308,17 @@ function simulate(id){
     const {first,second,shared,delta}=compare(a,b,c,readNumber('costD'),readNumber('costS'));
     $('result').innerHTML=line('Dupla A por pessoa',money(first/2))+line('Dupla B por pessoa',money(second/2))+
      line('Juntos por pessoa',money(shared/4))+
-     '<p><b>'+(Math.abs(delta)<0.005?'Os totais são iguais.':(delta>0?'Duas duplas':'Uma casa')+' custariam '+money(Math.abs(delta))+' a menos por mês no total.')+'</b></p>'+
+     '<p><b>'+(Math.abs(delta)<0.005?'Os totais são iguais.':(delta>0?'Em duas duplas, o grupo economizaria ':'Em uma casa, o grupo economizaria ')+money(Math.abs(delta))+' por mês.')+'</b></p>'+
      (c.rooms<4?'<p class="muted">Um dos quartos seria compartilhado.</p>':'');
   };
   container.oninput=calculate;
   calculate();
 }
 function shareURL(){
+  const base=location.href.split('#')[0];
+  if($('listURL'))return $('listURL').value;
+  const item=get(location.hash.split('?')[0].split('/')[1]);
+  if(item&&!$('property'))return base+'#'+item.type+'/'+item.id;
   if(!$('property'))return location.href;
   const p=new URLSearchParams({casa:$('property').value,n:$('residents').value});
   if(readNumber('extras'))p.set('extras',readNumber('extras'));
@@ -308,7 +326,17 @@ function shareURL(){
     p.set('a',$('duoA').value);p.set('b',$('duoB').value);p.set('juntos',$('shared').value);
     for(const f of ['costD','costS'])if(readNumber(f))p.set(f,readNumber(f));
   }
-  return location.href.split('#')[0]+'#simular?'+p.toString();
+  return base+'#simular?'+p.toString();
+}
+function shareList(){
+  const url=location.href.split('#')[0]+listHash(displayed.map(x=>x.id));
+  const total=displayed.length;
+  show('<h2 id="dTitle">Compartilhar lista</h2><p>O link inclui '+(total===1?'a opção exibida.':'as '+total+' opções da busca atual.')+
+    ' Quem abrir poderá escolher o que salvar. Alterações nos seus favoritos não mudam este link.</p>'+
+    '<label class="input">Link da seleção<input id="listURL" readonly value="'+esc(url)+'"></label>'+
+    section(shareButton()+(navigator.share?btn('native','Compartilhar…','btn primary'):''))+
+    '<p class="muted">O link contém apenas códigos dos itens. Preços e disponibilidade acompanham o catálogo.</p>');
+  $('listURL').onclick=()=>$('listURL').select();
 }
 async function copy(){
   const url=shareURL();
@@ -347,7 +375,9 @@ document.addEventListener('click',event=>{
   switch(action){
     case 'reset': setupFilters();filter();break;
     case 'more': limit+=12;renderList();break;
-    case 'item': openItem(get(id));break;
+    case 'item': openItem(get(id),true);break;
+    case 'list': shareList();break;
+    case 'native': navigator.share({title:'Primeiro Passo • Ariquemes',url:shareURL()}).catch(e=>{if(e.name!=='AbortError')notify('Use o botão Copiar link')});break;
     case 'heart': save(id);break;
     case 'simulate': simulate(id);break;
     case 'share': copy();break;
@@ -363,7 +393,10 @@ document.addEventListener('click',event=>{
 });
 $('close').onclick=close;
 modal.addEventListener('close',()=>{
-  if(location.hash.includes('/')||location.hash.startsWith('#simular?'))history.replaceState(null,'','#'+tab);
+  if(location.hash.includes('/')||location.hash.startsWith('#simular?')){
+    if(history.state?.ppDetail)history.back();
+    else history.replaceState(null,'',sharedList?listHash(sharedList):'#'+tab);
+  }
   container.oninput=null;container.replaceChildren();
 });
 modal.onclick=e=>{if(e.target===modal){
