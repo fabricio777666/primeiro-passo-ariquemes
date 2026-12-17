@@ -1,0 +1,278 @@
+{
+  "reviewed": "2026-12-17",
+  "items": [
+    {
+      "zone": "Jardim Europa",
+      "kind": "Apartamento",
+      "rooms": 2,
+      "price": 550,
+      "base": 611.12,
+      "area": "52",
+      "source": "Mendes & Campos",
+      "code": "AP0027",
+      "urls": [
+        "https://www.mendesecampos.com.br/imovel/apartamento-ariquemes-2-quartos-52-m/AP0027-MEN4"
+      ],
+      "id": "m-ap0027",
+      "street": "Rua França",
+      "extra": "Confira o condomínio e o IPTU desta unidade."
+    },
+    {
+      "zone": "Setor 06",
+      "kind": "Apartamento",
+      "rooms": 1,
+      "price": 700,
+      "base": 777.79,
+      "area": "40",
+      "source": "Mendes & Campos",
+      "code": "AP0039 e AP0038",
+      "urls": [
+        "https://www.mendesecampos.com.br/imovel/apartamento-ariquemes-1-quarto-40-m/AP0039-MEN4",
+        "https://www.mendesecampos.com.br/imovel/apartamento-ariquemes-1-quarto-40-m/AP0038-MEN4"
+      ],
+      "id": "m-ap0039",
+      "street": "Rua Gregório de Matos",
+      "extra": "Dois anúncios no mesmo endereço"
+    },
+    {
+      "zone": "Jardim Primavera",
+      "kind": "Casa",
+      "rooms": 2,
+      "price": 1200,
+      "base": 1333.39,
+      "area": "117",
+      "source": "Mendes & Campos",
+      "code": "CA1316",
+      "urls": [
+        "https://www.mendesecampos.com.br/imovel/casa-ariquemes-2-quartos-117-m/CA1316-MEN4"
+      ],
+      "id": "m-ca1316",
+      "street": "",
+      "extra": "Duas suítes"
+    },
+    {
+      "zone": "Setor 04",
+      "kind": "Apartamento",
+      "rooms": 2,
+      "price": 1000,
+      "base": 1111.12,
+      "area": "38,56",
+      "source": "Mendes & Campos",
+      "code": "AP0030",
+      "urls": [
+        "https://www.mendesecampos.com.br/imovel/apartamento-ariquemes-2-quartos-39-m/AP0030-MEN4"
+      ],
+      "id": "m-ap0030",
+      "street": "Rua das Orquídeas",
+      "extra": "Um banheiro"
+    },
+    {
+      "zone": "Jardim Jorge Teixeira",
+      "kind": "Casa",
+      "rooms": 2,
+      "price": 900,
+      "base": 1000.0,
+      "area": "77,37",
+      "source": "Mendes & Campos",
+      "code": "CA1168",
+      "urls": [
+        "https://www.mendesecampos.com.br/imovel/casa-ariquemes-2-quartos-77-m/CA1168-MEN4"
+      ],
+      "id": "m-ca1168",
+      "street": "Av. Iara",
+      "extra": "Uma suíte e um banheiro social"
+    },
+    {
+      "zone": "Setor 03",
+      "kind": "Apartamento",
+      "rooms": 2,
+      "price": 1100,
+      "base": null,
+      "area": "55",
+      "source": "OLX",
+      "code": "1525198476",
+      "urls": [
+        "https://ro.olx.com.br/rondonia/imoveis/aluga-se-apartamento-1525198476"
+      ],
+      "id": "m-1525198476",
+      "street": "Rua Porto Alegre",
+      "extra": "A descrição cita isenção de condomínio e IPTU. Confirme o endereço."
+    },
+    {
+      "zone": "Jardim Zona Sul",
+      "kind": "Casa",
+      "rooms": 2,
+      "price": 1000,
+      "base": 1111.12,
+      "area": "49",
+      "source": "Mendes & Campos",
+      "code": "CA1330",
+      "urls": [
+        "https://www.mendesecampos.com.br/imovel/casa-ariquemes-2-quartos/CA1330-MEN4"
+      ],
+      "id": "m-ca1330",
+      "street": "Rua Gerci João Dorneles",
+      "extra": ""
+    },
+    {
+      "zone": "Marechal Rondon",
+      "kind": "Apartamento",
+      "rooms": 2,
+      "price": 1000,
+      "base": 1111.12,
+      "area": "45",
+      "source": "Mendes & Campos",
+      "code": "AP0088",
+      "urls": [
+        "https://www.mendesecampos.com.br/imovel/apartamento-ariquemes-2-quartos-45-m/AP0088-MEN4"
+      ],
+      "id": "m-ap0088",
+      "street": "Rua Albino Henrique",
+      "extra": "Condomínio fechado"
+    },
+    {
+      "zone": "Monte Alegre",
+      "kind": "Casa",
+      "rooms": 2,
+      "price": 1200,
+      "base": 1333.34,
+      "area": "70",
+      "source": "Mendes & Campos",
+      "code": "CA1342",
+      "urls": [
+        "https://www.mendesecampos.com.br/imovel/casa-ariquemes-2-quartos-70-m/CA1342-MEN4"
+      ],
+      "id": "m-ca1342",
+      "street": "Rua da Paz",
+      "extra": ""
+    },
+    {
+      "zone": "Jardim América",
+      "kind": "Casa",
+      "rooms": 2,
+      "price": 1300,
+      "base": 1444.45,
+      "area": "70",
+      "source": "Mendes & Campos",
+      "code": "CA1310",
+      "urls": [
+        "https://www.mendesecampos.com.br/imovel/casa-ariquemes-2-quartos-70-m/CA1310-MEN4"
+      ],
+      "id": "m-ca1310",
+      "street": "",
+      "extra": ""
+    },
+    {
+      "zone": "Jardim Zona Sul",
+      "kind": "Casa",
+      "rooms": 2,
+      "price": 1400,
+      "base": 1500.0,
+      "area": "",
+      "source": "Bruni",
+      "code": "IM1048",
+      "urls": [
+        "https://bruniimoveis.com.br/imovel/imovel-para-locacao-no-jardim-zona-sul-em-ariquemes-ro-im1048"
+      ],
+      "id": "m-im1048",
+      "street": "",
+      "extra": ""
+    },
+    {
+      "zone": "Setor 02",
+      "kind": "Casa",
+      "rooms": 2,
+      "price": 1500,
+      "base": 1666.67,
+      "area": "121,09",
+      "source": "Mendes & Campos",
+      "code": "CA1132",
+      "urls": [
+        "https://www.mendesecampos.com.br/imovel/casa-ariquemes-2-quartos-121-m/CA1132-MEN4"
+      ],
+      "id": "m-ca1132",
+      "street": "Alameda Canário",
+      "extra": "Uma suíte"
+    },
+    {
+      "zone": "Rota do Sol",
+      "kind": "Casa",
+      "rooms": 2,
+      "price": 1500,
+      "base": 1666.69,
+      "area": "77,74",
+      "source": "Mendes & Campos",
+      "code": "CA1190",
+      "urls": [
+        "https://www.mendesecampos.com.br/imovel/casa-ariquemes-2-quartos-78-m/CA1190-MEN4"
+      ],
+      "id": "m-ca1190",
+      "street": "",
+      "extra": ""
+    },
+    {
+      "zone": "Setor 04",
+      "kind": "Apartamento",
+      "rooms": 2,
+      "price": 1500,
+      "base": null,
+      "area": "80",
+      "source": "OLX",
+      "code": "1554352093",
+      "urls": [
+        "https://ro.olx.com.br/rondonia/imoveis/apartamento-para-locacao-em-ariquemes-1554352093"
+      ],
+      "id": "m-1554352093",
+      "street": "Av. Vimbere",
+      "extra": ""
+    },
+    {
+      "zone": "BNH",
+      "kind": "Casa",
+      "rooms": 4,
+      "price": 2000,
+      "base": 2100.0,
+      "area": "",
+      "source": "Bruni",
+      "code": "IM1053",
+      "urls": [
+        "https://bruniimoveis.com.br/imovel/imovel-disponivel-para-locacao-no-bairro-bnh-em-ariquemes-ro-im1053"
+      ],
+      "id": "m-im1053",
+      "street": "",
+      "extra": "Uma suíte e dois banheiros"
+    },
+    {
+      "zone": "Setor 04",
+      "kind": "Casa",
+      "rooms": 3,
+      "price": 1800,
+      "base": 2000.0,
+      "area": "288,44",
+      "source": "Mendes & Campos",
+      "code": "CA0937",
+      "urls": [
+        "https://www.mendesecampos.com.br/imovel/casa-ariquemes-3-quartos-288-m/CA0937-MEN4"
+      ],
+      "id": "m-ca0937",
+      "street": "",
+      "extra": "Dois banheiros. Também à venda."
+    },
+    {
+      "zone": "Jardim Jorge Teixeira",
+      "kind": "Casa",
+      "rooms": 3,
+      "price": 2300,
+      "base": 2555.56,
+      "area": "123,86",
+      "source": "Mendes & Campos",
+      "code": "CA0916",
+      "urls": [
+        "https://www.mendesecampos.com.br/imovel/casa-ariquemes-3-quartos-124-m/CA0916-MEN4"
+      ],
+      "id": "m-ca0916",
+      "street": "Av. Moema",
+      "extra": "Dois banheiros. Também à venda."
+    }
+  ]
+}

@@ -1,0 +1,382 @@
+[
+  {
+    "id": "e1",
+    "name": "Connect Soluções em Tecnologia",
+    "group": "PC gamer",
+    "street": "Av. Canaã, 2940",
+    "pos": [
+      -9.9137,
+      -63.0393
+    ],
+    "site": "https://connect-ariquemes.com.br/",
+    "whatsapp": "https://wa.me/556935366781",
+    "phone": "(69) 3536-6781"
+  },
+  {
+    "id": "e2",
+    "name": "Introtech",
+    "group": "Manutenção",
+    "street": "Av. Rio Branco, 4682",
+    "pos": [
+      -9.9286,
+      -63.026
+    ],
+    "site": "https://introtech.com.br/",
+    "whatsapp": "https://wa.me/5569992911871"
+  },
+  {
+    "id": "e3",
+    "name": "Global Informática",
+    "group": "PC gamer",
+    "street": "Av. Canaã, 2906",
+    "pos": [
+      -9.9136,
+      -63.0397
+    ],
+    "whatsapp": "https://wa.me/556984639205"
+  },
+  {
+    "id": "e4",
+    "name": "DDR Informática",
+    "group": "Manutenção",
+    "street": "Av. Tancredo Neves, 2685",
+    "pos": [
+      -9.9074,
+      -63.0347
+    ],
+    "whatsapp": "https://wa.me/5569984844815"
+  },
+  {
+    "id": "e5",
+    "name": "Control-Tec",
+    "group": "Games",
+    "street": "Setor 4",
+    "pos": [
+      -9.9057,
+      -63.0299
+    ]
+  },
+  {
+    "id": "e6",
+    "name": "Assistência Video Games Manutenção",
+    "group": "Games",
+    "street": "Rua 52, 2462",
+    "pos": [
+      -9.949,
+      -63.0121
+    ]
+  },
+  {
+    "id": "e7",
+    "name": "Mastertec Soluções em Tecnologia",
+    "group": "TI e software",
+    "street": "Av. Canaã, 3180",
+    "pos": [
+      -9.9136,
+      -63.0371
+    ],
+    "site": "https://mastertec.inf.br/",
+    "whatsapp": "https://wa.me/556935361548",
+    "phone": "(69) 3536-1548"
+  },
+  {
+    "id": "e8",
+    "name": "Ai Soluções",
+    "group": "TI e software",
+    "street": "Rua Natal, 2275",
+    "pos": [
+      -9.911,
+      -63.0365
+    ],
+    "site": "https://aisolucoes.com/contato/",
+    "whatsapp": "https://wa.me/5569992397304",
+    "phone": "(69) 3536-6883"
+  },
+  {
+    "id": "e9",
+    "name": "Conserte Aqui",
+    "group": "Manutenção",
+    "street": "Av. Canaã, 3142",
+    "pos": [
+      -9.9136,
+      -63.0375
+    ],
+    "whatsapp": "https://wa.me/5569999851957"
+  },
+  {
+    "id": "e10",
+    "name": "On Tech Assistência Técnica",
+    "group": "Manutenção",
+    "street": "Av. Canaã",
+    "pos": [
+      -9.9136,
+      -63.038
+    ],
+    "whatsapp": "https://wa.me/5569992920874"
+  },
+  {
+    "id": "e11",
+    "name": "Laser Informática",
+    "group": "Manutenção",
+    "street": "Rua Cláudio Manoel da Costa, 4082",
+    "whatsapp": "https://wa.me/5569981513767"
+  },
+  {
+    "id": "e12",
+    "name": "BINS Assistência Técnica",
+    "group": "Manutenção",
+    "street": "Rua das Flores, 6167",
+    "pos": [
+      -9.9116,
+      -63.0095
+    ],
+    "whatsapp": "https://wa.me/5569992086561"
+  },
+  {
+    "id": "e13",
+    "name": "NAP Soluções em Tecnologia",
+    "group": "Manutenção",
+    "street": "Av. Tancredo Neves, 3651",
+    "pos": [
+      -9.8986,
+      -63.0348
+    ],
+    "whatsapp": "https://wa.me/5569992249798"
+  },
+  {
+    "id": "e14",
+    "name": "Oficina do Notebook",
+    "group": "Manutenção",
+    "street": "Av. Canaã",
+    "pos": [
+      -9.9138,
+      -63.0436
+    ],
+    "phone": "(69) 3536-8343"
+  },
+  {
+    "id": "e15",
+    "name": "Laptop Informática",
+    "group": "Manutenção",
+    "street": "Av. Canaã, 3000",
+    "pos": [
+      -9.9137,
+      -63.0386
+    ],
+    "phone": "(69) 3535-3811"
+  },
+  {
+    "id": "e16",
+    "name": "Axis Informática",
+    "group": "Manutenção",
+    "street": "Av. Juscelino Kubitschek, 1882",
+    "pos": [
+      -9.9143,
+      -63.0315
+    ],
+    "phone": "(69) 3535-2175"
+  },
+  {
+    "id": "e17",
+    "name": "Master Informática e Instrumentos Musicais",
+    "group": "Manutenção",
+    "street": "Av. Canaã, 3180",
+    "pos": [
+      -9.9136,
+      -63.0372
+    ],
+    "phone": "(69) 3536-8230"
+  },
+  {
+    "id": "e18",
+    "name": "Maqprint",
+    "group": "Manutenção",
+    "street": "Rua Tabapuã, 2963",
+    "pos": [
+      -9.9088,
+      -63.038
+    ]
+  },
+  {
+    "id": "e19",
+    "name": "Arena Gamer Ariquemes",
+    "group": "Games",
+    "street": "Av. Juscelino Kubitschek, 3000",
+    "pos": [
+      -9.9042,
+      -63.0317
+    ]
+  },
+  {
+    "id": "e20",
+    "name": "Infotech Informática Ariquemes",
+    "group": "Manutenção",
+    "street": "Av. Juscelino Kubitschek, 3334",
+    "pos": [
+      -9.9012,
+      -63.0318
+    ]
+  },
+  {
+    "id": "e21",
+    "name": "Supridados Informática",
+    "group": "Manutenção",
+    "street": "Av. Canaã, 3150",
+    "pos": [
+      -9.9136,
+      -63.0374
+    ],
+    "phone": "(69) 3535-4305"
+  },
+  {
+    "id": "e22",
+    "name": "Nexus Informática",
+    "group": "Manutenção",
+    "street": "Av. Vimbere",
+    "pos": [
+      -9.9089,
+      -63.0242
+    ]
+  },
+  {
+    "id": "e23",
+    "name": "Donagon Informática",
+    "group": "Manutenção",
+    "street": "Rua Argentina, 2241",
+    "pos": [
+      -9.8981,
+      -63.0451
+    ]
+  },
+  {
+    "id": "e24",
+    "name": "AssisTec Informática",
+    "group": "Manutenção",
+    "street": "Rua Anísio Teixeira",
+    "pos": [
+      -9.8984,
+      -63.02
+    ]
+  },
+  {
+    "id": "e25",
+    "name": "Jefferson Informática",
+    "group": "Manutenção",
+    "street": "Via São João, s/n",
+    "pos": [
+      -9.9136,
+      -62.9984
+    ]
+  },
+  {
+    "id": "e26",
+    "name": "Futur@ Info Escola de Negócios",
+    "group": "TI e software",
+    "street": "Av. Canaã, 2994",
+    "pos": [
+      -9.9137,
+      -63.0391
+    ],
+    "phone": "(69) 3535-3978"
+  },
+  {
+    "id": "e27",
+    "name": "W7BR Soluções em Tecnologia",
+    "group": "TI e software",
+    "street": "Rua Bom Sucesso, 1811",
+    "pos": [
+      -9.8922,
+      -63.0487
+    ]
+  },
+  {
+    "id": "e28",
+    "name": "Inova Sistemas e Tecnologias",
+    "group": "TI e software",
+    "street": "Av. Tancredo Neves",
+    "pos": [
+      -9.9101,
+      -63.0342
+    ]
+  },
+  {
+    "id": "e29",
+    "name": "BNOV Software",
+    "group": "TI e software",
+    "street": "Rua Rio Grande do Sul, 3834",
+    "pos": [
+      -9.8969,
+      -63.0352
+    ]
+  },
+  {
+    "id": "e30",
+    "name": "Drive System",
+    "group": "TI e software",
+    "street": "Rua Guatemala",
+    "pos": [
+      -9.936,
+      -63.017
+    ]
+  },
+  {
+    "id": "e31",
+    "name": "Eletrônica Canaã",
+    "group": "Eletrônicos",
+    "street": "Av. Canaã, 3421",
+    "pos": [
+      -9.9132,
+      -63.0348
+    ]
+  },
+  {
+    "id": "e32",
+    "name": "iTech Store Ariquemes",
+    "group": "Eletrônicos",
+    "street": "Rua Fortaleza, 2115",
+    "pos": [
+      -9.9123,
+      -63.0357
+    ]
+  },
+  {
+    "id": "e33",
+    "name": "Mec Cell Multi Assistência",
+    "group": "Eletrônicos",
+    "street": "Av. Tancredo Neves, 2887",
+    "pos": [
+      -9.9055,
+      -63.0347
+    ]
+  },
+  {
+    "id": "e34",
+    "name": "Cell Play Store Cell",
+    "group": "Eletrônicos",
+    "street": "Av. Canaã, 3320",
+    "pos": [
+      -9.9135,
+      -63.0359
+    ]
+  },
+  {
+    "id": "e35",
+    "name": "Vip Cell Assistência Técnica",
+    "group": "Eletrônicos",
+    "street": "Rua Caçapava, 4633",
+    "pos": [
+      -9.9323,
+      -63.0286
+    ]
+  },
+  {
+    "id": "e36",
+    "name": "IDonini Tech",
+    "group": "Eletrônicos",
+    "street": "Av. Jamari, 07",
+    "pos": [
+      -9.9205,
+      -63.0334
+    ]
+  }
+]

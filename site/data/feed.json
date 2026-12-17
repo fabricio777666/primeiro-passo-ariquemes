@@ -1,0 +1,301 @@
+{
+  "jobs": {
+    "checked": "2026-12-17",
+    "items": [
+      {
+        "id": "v153717",
+        "title": "Atendente de Venda Direta - O Boticário -Ariquemes",
+        "company": "GRUPO FONTES - O BOTICÁRIO",
+        "date": "2026-12-16",
+        "group": "Comércio",
+        "url": "https://www.123vagas.com.br/vaga/atendente-de-venda-direta-ariquemes-153717"
+      },
+      {
+        "id": "v148230",
+        "title": "CONSULTOR(A) TÉCNICO(A) COMERCIAL (PECUÁRIA) - ARIQUEMES/RO",
+        "company": "TIMAC Agro Brasil",
+        "date": "2026-12-10",
+        "group": "Comércio",
+        "url": "https://www.123vagas.com.br/vaga/consultor-tecnico-comercial-ariquemes-ro-148230"
+      },
+      {
+        "id": "v148200",
+        "title": "ASSISTENTE ADMINISTRATIVO PÓS VENDAS / PEÇAS",
+        "company": "DINAMICA EQUIPAMENTOS DE CONSTRUCAO E REPRESENTACAO LTDA",
+        "date": "2026-12-10",
+        "group": "Administrativo",
+        "url": "https://www.123vagas.com.br/vaga/assistente-administrativo-pos-vendas-ariquemes-ro-148200"
+      },
+      {
+        "id": "v148467",
+        "title": "ASSISTENTE ADM DE SERVIÇOS - GARANTIA",
+        "company": "DINAMICA EQUIPAMENTOS DE CONSTRUCAO E REPRESENTACAO LTDA",
+        "date": "2026-12-10",
+        "group": "Administrativo",
+        "url": "https://www.123vagas.com.br/vaga/assistente-adm-servicos-ariquemes-ro-148467"
+      },
+      {
+        "id": "v148454",
+        "title": "Caixa Loja - O Boticário IG Shopping Ariquemes",
+        "company": "GRUPO FONTES - O BOTICÁRIO",
+        "date": "2026-12-10",
+        "group": "Comércio",
+        "url": "https://www.123vagas.com.br/vaga/caixa-loja-o-boticario-ariquemes-ro-148454"
+      },
+      {
+        "id": "v142705",
+        "title": "Crediarista - Ariquemes/RO",
+        "company": "Novalar Eletrodomesticos",
+        "date": "2026-12-03",
+        "group": "Administrativo",
+        "url": "https://www.123vagas.com.br/vaga/crediarista-ariquemes-ro-142705"
+      },
+      {
+        "id": "v129642",
+        "title": "Assistente Contábil - Ariquemes/RO",
+        "company": "Novalar Eletrodomesticos",
+        "date": "2026-11-17",
+        "group": "Administrativo",
+        "url": "https://www.123vagas.com.br/vaga/assistente-contabil-ariquemes-ro-129642"
+      },
+      {
+        "id": "v126564",
+        "title": "JOVEM APRENDIZ",
+        "company": "DINAMICA EQUIPAMENTOS DE CONSTRUCAO E REPRESENTACAO LTDA",
+        "date": "2026-11-12",
+        "group": "Aprendiz e estágio",
+        "url": "https://www.123vagas.com.br/vaga/jovem-aprendiz-ariquemes-ro-126564"
+      }
+    ]
+  },
+  "ad": {
+    "checked": "2026-12-17",
+    "items": [
+      {
+        "id": "ad2558",
+        "kind": "Casa",
+        "source": "AD Imóveis",
+        "code": "2558",
+        "price": 1208.0,
+        "rooms": 2,
+        "zone": "Jardim Paraná",
+        "street": "Rua Campo Mourão",
+        "area": "58",
+        "urls": [
+          "https://adimoveisro.com.br/imovel/2558/casa-2-quartos-jardim-parana-ariquemes/"
+        ],
+        "annual": 465.95,
+        "tax": 33.86
+      },
+      {
+        "id": "ad4702",
+        "kind": "Casa",
+        "source": "AD Imóveis",
+        "code": "4702",
+        "price": 1208.0,
+        "rooms": 2,
+        "zone": "Jardim Bela Vista",
+        "street": "Rua Praia Da Pipa",
+        "area": "70",
+        "urls": [
+          "https://adimoveisro.com.br/imovel/4702/casa-2-quartos-jardim-bela-vista-ariquemes/"
+        ],
+        "annual": 465.95,
+        "tax": 66.38
+      },
+      {
+        "id": "ad4740",
+        "kind": "Casa",
+        "source": "AD Imóveis",
+        "code": "4740",
+        "price": 1358.0,
+        "rooms": 2,
+        "zone": "Jardim Bela Vista",
+        "street": "Rua Fernando De Noronha",
+        "area": "55",
+        "urls": [
+          "https://adimoveisro.com.br/imovel/4740/casa-2-quartos-jardim-bela-vista-ariquemes/"
+        ],
+        "annual": 511.95,
+        "tax": 35.51
+      },
+      {
+        "id": "ad4699",
+        "kind": "Apartamento",
+        "source": "AD Imóveis",
+        "code": "4699",
+        "price": 1658.0,
+        "rooms": 2,
+        "zone": "Setor 06",
+        "street": "Rua Machado De Assis",
+        "area": "54",
+        "urls": [
+          "https://adimoveisro.com.br/imovel/4699/apartamento-2-quartos-setor-06-ariquemes/"
+        ],
+        "annual": 377.25,
+        "tax": 16.8
+      },
+      {
+        "id": "ad4489",
+        "kind": "Apartamento",
+        "source": "AD Imóveis",
+        "code": "4489",
+        "price": 1658.0,
+        "rooms": 2,
+        "zone": "Setor 06",
+        "street": "Rua Machado De Assis",
+        "area": "70",
+        "urls": [
+          "https://adimoveisro.com.br/imovel/4489/apartamento-2-quartos-setor-06-ariquemes/"
+        ],
+        "annual": 432.94,
+        "tax": 16.8
+      },
+      {
+        "id": "ad8",
+        "kind": "Sobrado",
+        "source": "AD Imóveis",
+        "code": "8",
+        "price": 1833.0,
+        "rooms": 2,
+        "zone": "Setor 03",
+        "street": "Rua São Vicente",
+        "area": "136",
+        "urls": [
+          "https://adimoveisro.com.br/imovel/8/sobrado-2-quartos-setor-03-ariquemes/"
+        ],
+        "annual": 472.22
+      },
+      {
+        "id": "ad4683",
+        "kind": "Casa",
+        "source": "AD Imóveis",
+        "code": "4683",
+        "price": 2008.0,
+        "rooms": 2,
+        "zone": "Jardim Bela Vista",
+        "street": "Rua Porto De Galinhas",
+        "area": "90",
+        "urls": [
+          "https://adimoveisro.com.br/imovel/4683/casa-2-quartos-jardim-bela-vista-ariquemes/"
+        ],
+        "annual": 772.57,
+        "tax": 22.36
+      }
+    ]
+  },
+  "casas": {
+    "checked": "2026-12-17",
+    "items": [
+      {
+        "id": "as1182580",
+        "kind": "Casa",
+        "source": "Aislan Santos",
+        "code": "2021/013",
+        "price": 1000.0,
+        "rooms": 2,
+        "zone": "Setor 03",
+        "street": "",
+        "urls": [
+          "https://aislansantosimoveis.com.br/imovel/1182580/casa-locacao-ariquemes-ro-setor-03"
+        ]
+      },
+      {
+        "id": "as1166584",
+        "kind": "Casa",
+        "source": "Aislan Santos",
+        "code": "2021/009",
+        "price": 1200.0,
+        "rooms": 2,
+        "zone": "Jardim Bela Vista",
+        "street": "",
+        "urls": [
+          "https://aislansantosimoveis.com.br/imovel/1166584/casa-locacao-ariquemes-ro-jardim-bela-vista"
+        ]
+      },
+      {
+        "id": "as1255347",
+        "kind": "Casa",
+        "source": "Aislan Santos",
+        "code": "2021/025",
+        "price": 1350.0,
+        "rooms": 2,
+        "zone": "Jardim Alvorada",
+        "street": "",
+        "urls": [
+          "https://aislansantosimoveis.com.br/imovel/1255347/casa-locacao-ariquemes-ro-jardim-alvorada"
+        ]
+      },
+      {
+        "id": "as4405752",
+        "kind": "Casa",
+        "source": "Aislan Santos",
+        "code": "030/2026",
+        "price": 1950.0,
+        "rooms": 2,
+        "zone": "Setor 03",
+        "street": "",
+        "urls": [
+          "https://aislansantosimoveis.com.br/imovel/4405752/casa-locacao-ariquemes-ro-setor-03"
+        ]
+      },
+      {
+        "id": "as4558473",
+        "kind": "Casa",
+        "source": "Aislan Santos",
+        "code": "041/2026",
+        "price": 2200.0,
+        "rooms": 3,
+        "zone": "Setor 01",
+        "street": "",
+        "urls": [
+          "https://aislansantosimoveis.com.br/imovel/4558473/casa-locacao-ariquemes-ro-setor-01"
+        ]
+      }
+    ]
+  },
+  "apartamentos": {
+    "checked": "2026-12-17",
+    "items": [
+      {
+        "id": "as2535637",
+        "kind": "Apartamento",
+        "source": "Aislan Santos",
+        "code": "044/2023",
+        "price": 850.0,
+        "rooms": 2,
+        "zone": "Setor 02",
+        "street": "",
+        "urls": [
+          "https://aislansantosimoveis.com.br/imovel/2535637/apartamento-locacao-ariquemes-ro-setor-02"
+        ]
+      },
+      {
+        "id": "as2578346",
+        "kind": "Apartamento",
+        "source": "Aislan Santos",
+        "code": "155/2023",
+        "price": 1050.0,
+        "rooms": 2,
+        "zone": "Nova União 03",
+        "street": "",
+        "urls": [
+          "https://aislansantosimoveis.com.br/imovel/2578346/apartamento-locacao-ariquemes-ro-nova-uniao-03"
+        ]
+      },
+      {
+        "id": "as1562029",
+        "kind": "Apartamento",
+        "source": "Aislan Santos",
+        "code": "039/2027",
+        "price": 2550.0,
+        "rooms": 2,
+        "zone": "Setor 02",
+        "street": "",
+        "urls": [
+          "https://aislansantosimoveis.com.br/imovel/1562029/apartamento-locacao-ariquemes-ro-setor-02"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Compare aluguéis por pessoa, explore vagas e veja onde ficam as empresas de Ariquemes, RO. Simule os custos de morar com amigos.">
+  <meta name="theme-color" content="#ffefd2">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta property="og:title" content="Primeiro Passo • Ariquemes">
+  <meta property="og:description" content="Onde morar, onde trabalhar e quanto fica para cada pessoa em Ariquemes.">
+  <title>Primeiro Passo • Moradia e trabalho em Ariquemes</title>
+  <link rel="icon" href="assets/marca.svg">
+  <link rel="preload" href="assets/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="assets/leaflet.js"></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#busca">Ir para a busca</a>
+<header>
+ <div class="wrap bar">
+  <a class="brand" href="#moradia"><img src="assets/marca.svg" alt="" width="40" height="40">Primeiro Passo</a>
+  <nav aria-label="Explorar">
+   <a href="#moradia" data-tab="moradia"><i data-icon="home"></i>Moradia</a>
+   <a href="#vagas" data-tab="vagas"><i data-icon="work"></i>Vagas</a>
+   <a href="#empresas" data-tab="empresas"><i data-icon="store"></i>Empresas</a>
+  </nav>
+  <div class="actions"><a href="#salvos" data-tab="salvos" class="savedLink" aria-label="Salvos"><i data-icon="heart"></i><span>Salvos</span><b id="nSaved" hidden></b></a>
+   <button class="btn dark" data-action="simulate" aria-label="Simular custos"><i data-icon="calc"></i><span>Simular custos</span></button>
+  </div>
+ </div>
+</header>
+<main>
+ <section class="hero">
+  <div class="wrap scene">
+   <div class="headline">
+    <h1 id="title">Encontre seu lugar<br>em Ariquemes.</h1>
+    <p id="intro">Compare aluguéis, descubra vagas e veja o que fica perto do trabalho.</p>
+   </div>
+   <img class="city" src="assets/cidade.svg" alt="" width="720" height="340">
+  </div>
+ </section>
+ <div class="wrap">
+  <form id="busca" role="search">
+   <label class="query"><i data-icon="search"></i><input id="term" aria-label="Buscar" autocomplete="off" type="search" placeholder="Busque por bairro ou rua"></label>
+   <label class="field"><i id="fieldIcon" data-icon="users"></i><select id="people" aria-label="Moradores"></select></label>
+   <label class="field"><i id="priceIcon" data-icon="wallet"></i><select id="limit" aria-label="Aluguel máximo"></select></label>
+   <button class="btn primary">Buscar<i data-icon="arrow"></i></button>
+  </form>
+  <div class="tools" id="explorar">
+   <div><h2 id="heading">Imóveis para alugar</h2><span id="count" aria-live="polite"></span></div>
+   <div class="sort">
+    <label class="order"><i data-icon="sort"></i><select id="order" aria-label="Ordenar"></select></label>
+    <button id="mapToggle" class="btn border" aria-pressed="true"><i data-icon="map"></i>Mapa</button>
+   </div>
+  </div>
+  <div id="filters"></div>
+  <p id="warning" hidden></p>
+  <section id="layout">
+   <div id="list"><p class="loading">Carregando o guia de Ariquemes…</p><noscript>Para usar os filtros e o mapa, ative o JavaScript.</noscript></div>
+   <aside id="mapPane" aria-label="Mapa da cidade">
+    <div id="map"></div><div class="mapNote" id="mapNote"></div>
+   </aside>
+  </section>
+  <div id="more"></div>
+  <div class="invite">
+   <div><h2>Vai dividir a casa?</h2><p>Compare o custo de duas duplas com o de quatro amigos morando juntos.</p></div>
+   <button class="btn dark" data-action="simulate"><i data-icon="calc"></i>Simular custos</button>
+  </div>
+ </div>
+</main>
+<footer><div class="wrap foot">
+ <div><a class="brand" href="#moradia"><img src="assets/marca.svg" width="30" height="30" alt="">Primeiro Passo</a><p>Guia independente de Ariquemes, RO.</p></div>
+ <button class="plain" data-action="about">Fontes e atualizações</button>
+ <button class="plain" data-action="privacy">Privacidade e cuidados</button>
+ <a class="plain" rel="noopener" target="_blank" href="https://github.com/fabricio777666/primeiro-passo-ariquemes/issues/new?template=ajuste.md">Sugerir correção ↗</a>
+</div></footer>
+<dialog id="detail" aria-labelledby="dTitle"><div class="dialogTop"><button id="close" aria-label="Fechar" class="round"><i data-icon="x"></i></button></div><div id="content"></div></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
