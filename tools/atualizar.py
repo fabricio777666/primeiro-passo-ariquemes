@@ -110,7 +110,7 @@ def job_fields(title, company, date, url, uid, source, contract="", mode="", sal
         (r"administrativ|\badm\b|escritorio|recursos humanos|\brh\b|secretari","Administrativo"),
         (r"saude|farmac|terapeuta|medic|enferm|psicolog|odontolog","Saúde"),
         (r"marketing|conteudo|designer|comunicacao","Comunicação"),
-        (r"professor|tutor|pedagog","Educação"),
+        (r"professor|tutor|pedagog|instrutor","Educação"),
         (r"atend|recepc|operador.*caixa|caixa loja|passagen|balconista","Atendimento"),
         (r"padeiro|cozinheir|confeitei|panific","Alimentação"),
         (r"venda|vendedor|loja|comercial|promotor|negocios|consultor|representante|gerente","Comércio"),
@@ -354,11 +354,23 @@ def collect(urls,parser,reader=fetch):
         if i and reader is fetch:
             time.sleep(1)
         try:
-            page=reader(url)
+            try:
+                page=reader(url)
+            except HTTPError as err:
+                # Só repetir uma vez em caso de erro temporário do servidor.
+                # Uma recusa de acesso ou um limite de uso encerra a consulta.
+                if err.code not in (500, 502, 503, 504) or err.headers.get("Retry-After"):
+                    raise
+                time.sleep(2)
+                page=reader(url)
             rows.extend(parser(page))
         except Exception as exc:
             missing+=1
-            print(f"Leitura {i+1} indisponível ({type(exc).__name__})")
+            cause = f"HTTP {exc.code}" if isinstance(exc, HTTPError) else type(exc).__name__
+            print(f"{urlsplit(url).hostname} · leitura {i+1} indisponível ({cause})")
+            if isinstance(exc, PermissionError) or (isinstance(exc, HTTPError) and
+                    (exc.code in (401, 403, 429) or exc.headers.get("Retry-After"))):
+                break
             continue
         if parser in (parse_ag,parse_ak) and i+1 < len(urls) and urls[i+1] not in page:
             break

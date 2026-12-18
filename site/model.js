@@ -61,7 +61,7 @@ export function catalogue(feed,manual,companies,zones,today=localDate()) {
     }
   }
   const jobs=combineJobs(feed,today);
-  const places=companies.map(x=>({...x,type:'empresas',checked:'2026-12-13'}));
+  const places=companies.map(x=>({...x,type:'empresas',checked:x.checked||'2026-12-13'}));
   return {homes,jobs,places,all:[...homes,...jobs,...places]};
 }
 export function compare(a,b,c,duoCosts,houseCosts) {

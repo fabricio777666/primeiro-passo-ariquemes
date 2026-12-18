@@ -1,6 +1,6 @@
 {
   "jobs": {
-    "checked": "2026-12-17",
+    "checked": "2026-12-18",
     "items": [
       {
         "id": "v153717",
@@ -39,18 +39,6 @@
         "mode": "Presencial"
       },
       {
-        "id": "v148200",
-        "source": "123Vagas",
-        "title": "ASSISTENTE ADMINISTRATIVO PÓS VENDAS / PEÇAS",
-        "company": "DINAMICA EQUIPAMENTOS DE CONSTRUCAO E REPRESENTACAO LTDA",
-        "date": "2026-12-10",
-        "group": "Administrativo",
-        "url": "https://www.123vagas.com.br/vaga/assistente-administrativo-pos-vendas-ariquemes-ro-148200",
-        "contract": "Não informado",
-        "key": "dinamica equipamentos de construcao e representacao|assistente administrativo pos vendas pecas",
-        "mode": "Presencial"
-      },
-      {
         "id": "v148467",
         "source": "123Vagas",
         "title": "ASSISTENTE ADM DE SERVIÇOS - GARANTIA",
@@ -60,6 +48,18 @@
         "url": "https://www.123vagas.com.br/vaga/assistente-adm-servicos-ariquemes-ro-148467",
         "contract": "Não informado",
         "key": "dinamica equipamentos de construcao e representacao|assistente administrativo de servicos garantia",
+        "mode": "Presencial"
+      },
+      {
+        "id": "v148200",
+        "source": "123Vagas",
+        "title": "ASSISTENTE ADMINISTRATIVO PÓS VENDAS / PEÇAS",
+        "company": "DINAMICA EQUIPAMENTOS DE CONSTRUCAO E REPRESENTACAO LTDA",
+        "date": "2026-12-10",
+        "group": "Administrativo",
+        "url": "https://www.123vagas.com.br/vaga/assistente-administrativo-pos-vendas-ariquemes-ro-148200",
+        "contract": "Não informado",
+        "key": "dinamica equipamentos de construcao e representacao|assistente administrativo pos vendas pecas",
         "mode": "Presencial"
       },
       {
@@ -137,7 +137,7 @@
     ]
   },
   "ad": {
-    "checked": "2026-12-17",
+    "checked": "2026-12-18",
     "items": [
       {
         "id": "ad2558",
@@ -497,7 +497,7 @@
     ]
   },
   "casas": {
-    "checked": "2026-12-17",
+    "checked": "2026-12-18",
     "items": [
       {
         "id": "as1182580",
@@ -593,7 +593,7 @@
     ]
   },
   "apartamentos": {
-    "checked": "2026-12-17",
+    "checked": "2026-12-18",
     "items": [
       {
         "id": "as2535637",
@@ -650,8 +650,54 @@
     ]
   },
   "agencia": {
-    "checked": "2026-12-17",
+    "checked": "2026-12-18",
     "items": [
+      {
+        "id": "ag7eb7b60621029",
+        "source": "Agência Sertão",
+        "title": "Gerente de Negócios",
+        "company": "Intera",
+        "date": "2026-12-17",
+        "group": "Comércio",
+        "url": "https://agenciasertao.com/empregos/vaga/gerente-de-negocios-ariquemes-ro-hikw3yzey7tptrarx53q/",
+        "contract": "Efetivo ou CLT",
+        "key": "intera|gerente de negocios",
+        "mode": "Presencial"
+      },
+      {
+        "id": "ag69a8452ff85eb",
+        "source": "Agência Sertão",
+        "title": "Instrutor Horista I - Técnico em Automação Industrial",
+        "company": "IEL",
+        "date": "2026-12-17",
+        "group": "Educação",
+        "url": "https://agenciasertao.com/empregos/vaga/instrutor-horista-i-tecnico-em-automacao-industrial-ariquemes-ro-tasglqjg4yfklzeav54q/",
+        "contract": "Temporário",
+        "key": "iel|instrutor horista i tecnico em automacao industrial"
+      },
+      {
+        "id": "ag3582e7e75feec",
+        "source": "Agência Sertão",
+        "title": "Instrutor Horista I - Mecânico de Motocicletas",
+        "company": "IEL",
+        "date": "2026-12-17",
+        "group": "Educação",
+        "url": "https://agenciasertao.com/empregos/vaga/instrutor-horista-i-mecanico-de-motocicletas-ariquemes-ro-2tgjzah6ne76zjtdzlya/",
+        "contract": "Não informado",
+        "key": "iel|instrutor horista i mecanico de motocicletas"
+      },
+      {
+        "id": "ag6e50ea40ac8d2",
+        "source": "Agência Sertão",
+        "title": "Instrutor Horista I - Alimentos - Salgados, Doces e Pães",
+        "company": "IEL",
+        "date": "2026-12-17",
+        "group": "Educação",
+        "url": "https://agenciasertao.com/empregos/vaga/instrutor-horista-i-alimentos-salgados-doces-e-paes-ariquemes-ro-ljhg6uwu6f6vbkd255fq/",
+        "contract": "Temporário",
+        "key": "iel|instrutor horista i alimentos salgados doces e paes",
+        "mode": "Presencial"
+      },
       {
         "id": "ag75a84e464e964",
         "source": "Agência Sertão",
@@ -931,7 +977,7 @@
     ]
   },
   "contratado": {
-    "checked": "2026-12-17",
+    "checked": "2026-12-18",
     "items": [
       {
         "id": "akf47d082fa250c",
@@ -1281,7 +1327,7 @@
     ]
   },
   "sine": {
-    "checked": "2026-12-17",
+    "checked": "2026-12-18",
     "items": [
       {
         "id": "ro69651919d44ee8",

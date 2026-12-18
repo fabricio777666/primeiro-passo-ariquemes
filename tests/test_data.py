@@ -3,7 +3,8 @@ import unittest
 from datetime import date, timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from unittest.mock import patch
+from unittest.mock import Mock, patch
+from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from tools.atualizar import (ROOT, TODAY, parse_ad, parse_jobs, parse_ais, parse_ak, parse_ag,
                              job_fields, collect, last_reading)
@@ -14,6 +15,24 @@ def read(name):
 
 
 class Catalogo(unittest.TestCase):
+    @patch("builtins.print")
+    @patch("tools.atualizar.time.sleep")
+    def test_respeita_limites_e_repete_apenas_erro_temporario(self,sleep,output):
+        page="https://example.org/vagas"
+        def error(code,headers=None):
+            return HTTPError(page,code,"",headers or {},None)
+        for code,headers in [(401,{}),(403,{}),(429,{}),(503,{"Retry-After":"3600"})]:
+            reader=Mock(side_effect=error(code,headers))
+            with self.assertRaises(ValueError):
+                collect([page,page+"?pagina=2"],parse_ag,reader)
+            reader.assert_called_once_with(page)
+        sleep.assert_not_called()
+        reader=Mock(side_effect=[error(503),"Nenhuma vaga"])
+        block=collect([page],parse_ag,reader)
+        self.assertEqual(reader.call_count,2)
+        self.assertEqual(block["items"],[])
+        self.assertNotIn("degraded",block)
+
     def test_anuncio_reservado(self):
         html = '''<div class="col-xs-12 imovel-box-single">
         <a href="https://adimoveisro.com.br/imovel/123/casa-2-ariquemes/"></a>

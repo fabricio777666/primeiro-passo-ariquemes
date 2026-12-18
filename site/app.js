@@ -200,7 +200,8 @@ function filter(){
   $('count').textContent=displayed.length;
   const issues=[];
   if(tab==='vagas'){
-    const pending=jobSources.filter(key=>feed[key]?.degraded||!fresh(feed[key]?.checked,4));
+    const pending=jobSources.filter(key=>(!extra.source||extra.source===portals[key][0])&&
+      (feed[key]?.degraded||!fresh(feed[key]?.checked,4)));
     if(pending.length)issues.push('Consulta incompleta em '+pending.map(key=>portals[key][0]).join(', ')+'. Confira a data de cada anúncio.');
   }
   if(tab==='moradia'&&max&&+extra.minRent>+max)issues.push('O aluguel mínimo está acima do limite total. Ajuste os valores nos filtros.');
@@ -462,7 +463,7 @@ function about(){
     row('Aislan Santos • Casas',feed.casas,6,'https://aislansantosimoveis.com.br/imovel/locacao/casa')+
     row('Aislan Santos • Apartamentos',feed.apartamentos,6,'https://aislansantosimoveis.com.br/imovel/locacao/apartamento')+
     '<p class="muted">Duas consultas por dia cobrem uma seleção de anúncios de Ariquemes. Anúncios de cargo e empresa equivalentes são agrupados. A fonte pode manter uma ficha após o encerramento. A área é uma classificação do guia.</p>'+
-    '<h3>Seleção manual</h3><p>Aluguéis da Mendes &amp; Campos, Bruni e OLX consultados em '+dateBR(manual.reviewed)+'. As fichas manuais saem após 30 dias sem revisão. Contatos comerciais de 13/12/2026, pesquisados em sites das empresas, guias locais e mapas.</p>'+
+    '<h3>Seleção manual</h3><p>Aluguéis da Mendes &amp; Campos, Bruni e OLX consultados em '+dateBR(manual.reviewed)+'. As fichas manuais saem após 30 dias sem revisão. Cada empresa informa a data de consulta de seus contatos comerciais, pesquisados em sites das empresas, guias locais e mapas.</p>'+
     '<h3>Mapa</h3><p>Marcadores residenciais são estimativas por bairro a partir de '+link('https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/Municipio/11_RO/','IBGE • CNEFE 2022')+'. Empresas têm localização aproximada. Mapa © colaboradores do '+link('https://www.openstreetmap.org/copyright','OpenStreetMap')+'. As ilustrações não representam a aparência dos imóveis.</p>'+
     '<h3>Outros caminhos</h3>'+section(link('https://rondoniasocial.ro.gov.br/empregocerto/vagas','Emprego Certo','btn border')+
      link('https://portal.ifro.edu.br/ariquemes/editais/463-ariquemes/editais-ariquemes/assistencia-estudantil','Editais do IFRO','btn border')));
